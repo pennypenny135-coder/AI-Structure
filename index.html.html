@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 工程全棧技術中樞 · 架構決策與實戰防伏總覽</title>
+  <style>
+    :root {
+      --bg-dark: #030914;
+      --bg-panel: rgba(8, 22, 46, 0.8);
+      --bg-card: rgba(12, 32, 66, 0.75);
+      --border-glow: rgba(0, 229, 255, 0.35);
+      --border-subtle: rgba(56, 139, 253, 0.22);
+      --cyan: #00f0ff;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --text-main: #e2f1ff;
+      --text-dim: #7da2c8;
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(0, 140, 255, 0.14) 0%, transparent 62%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      height: 62px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(6, 20, 44, 0.96) 0%, rgba(4, 13, 30, 0.88) 100%);
+      border-bottom: 1px solid var(--border-glow);
+      box-shadow: 0 4px 24px rgba(0, 240, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #00f0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scan-modes {
+      display: flex;
+      background: rgba(5, 15, 34, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .mode-btn:hover { color: #fff; }
+
+    .mode-btn.active {
+      background: rgba(0, 240, 255, 0.18);
+      color: var(--cyan);
+      box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.25);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+    }
+
+    .clock-box {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.06);
+      padding: 5px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 14px 20px 6px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 11px 14px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent, var(--cyan));
+    }
+
+    .kpi-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.14);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .kpi-link { color: var(--cyan); font-size: 0.72rem; }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .kpi-num span {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .kpi-sub { font-size: 0.72rem; color: #93c5fd; }
+
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 305px 1fr 320px;
+      gap: 14px;
+      padding: 10px 20px 18px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(56, 139, 253, 0.2);
+    }
+
+    .panel-title .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-weight: 500;
+    }
+
+    .safety-score-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(6, 18, 40, 0.75);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .score-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: conic-gradient(var(--emerald) var(--pct, 100%), rgba(255,255,255,0.08) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .score-ring::after {
+      content: "";
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #061329;
+      position: absolute;
+    }
+
+    .score-val {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(11, 28, 58, 0.65);
+      border: 1px solid rgba(56, 139, 253, 0.18);
+      border-radius: 6px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.78rem;
+    }
+
+    .check-item:hover {
+      border-color: var(--cyan);
+      background: rgba(15, 38, 78, 0.85);
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: var(--emerald);
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-title { color: #a7f3d0; }
+
+    .check-item:not(.checked) {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(65, 16, 32, 0.35);
+    }
+
+    .check-title {
+      font-weight: 600;
+      color: #fff;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .check-desc {
+      color: var(--text-dim);
+      font-size: 0.71rem;
+      line-height: 1.32;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bar-row { font-size: 0.73rem; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      color: #cbd5e1;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    .radar-stage {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-glow);
+      box-shadow: inset 0 0 40px rgba(0, 180, 255, 0.08);
+    }
+
+    .radar-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 15;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-switch-btn {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.18), rgba(59, 130, 246, 0.25));
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+      transition: all 0.2s;
+    }
+
+    .view-switch-btn:hover {
+      background: rgba(0, 240, 255, 0.3);
+      transform: scale(1.02);
+    }
+
+    .radar-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .radar-arena {
+      position: relative;
+      flex: 1;
+      min-height: 470px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .radar-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .radar-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 240, 255, 0.2);
+    }
+
+    .radar-circle.c1 { width: 220px; height: 220px; }
+    .radar-circle.c2 { width: 410px; height: 410px; }
+    .radar-circle.c3 { width: 600px; height: 600px; }
+
+    .radar-crosshair-h, .radar-crosshair-v {
+      position: absolute;
+      background: rgba(0, 240, 255, 0.1);
+    }
+    .radar-crosshair-h { width: 100%; height: 1px; }
+    .radar-crosshair-v { height: 100%; width: 1px; }
+
+    .radar-sweep {
+      position: absolute;
+      width: 660px;
+      height: 660px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(0, 240, 255, 0.32) 0deg,
+        rgba(0, 240, 255, 0.08) 38deg,
+        transparent 75deg,
+        transparent 360deg
+      );
+      animation: radarSpin 6s linear infinite;
+    }
+
+    .radar-pulse-ring {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 240, 255, 0.6);
+      animation: radarExpand 3.5s ease-out infinite;
+    }
+
+    #route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .route-line {
+      fill: none;
+      stroke: #fde047;
+      stroke-width: 2.5;
+      stroke-dasharray: 7 5;
+      filter: drop-shadow(0 0 6px #fde047);
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    .stack-layer {
+      position: relative;
+      z-index: 10;
+      background: rgba(6, 17, 38, 0.58);
+      border: 1px solid rgba(56, 139, 253, 0.16);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .layer-header {
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nodes-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 7px;
+    }
+
+    .tech-node {
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 139, 253, 0.28);
+      border-radius: 6px;
+      padding: 7px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .tech-node:hover {
+      border-color: var(--cyan);
+      background: rgba(16, 46, 92, 0.92);
+      transform: translateY(-2px);
+      z-index: 12;
+    }
+
+    .tech-node.radar-ping {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.45), inset 0 0 8px rgba(0, 240, 255, 0.2);
+      background: rgba(12, 48, 88, 0.9);
+    }
+
+    .tech-node.dimmed {
+      opacity: 0.25;
+      filter: grayscale(0.7);
+    }
+
+    .tech-node.route-active {
+      border-color: #fde047 !important;
+      box-shadow: 0 0 16px rgba(253, 224, 71, 0.65), inset 0 0 10px rgba(253, 224, 71, 0.22) !important;
+      background: rgba(45, 42, 18, 0.85) !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .node-id {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .node-badge { font-size: 0.68rem; }
+
+    .node-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .node-sub {
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .route-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .route-btn {
+      background: rgba(11, 29, 62, 0.8);
+      border: 1px solid rgba(56, 139, 253, 0.3);
+      border-radius: 7px;
+      padding: 8px 11px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .route-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(18, 45, 92, 0.95);
+    }
+
+    .route-btn.active {
+      border-color: #fde047;
+      background: rgba(66, 56, 14, 0.65);
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.25);
+    }
+
+    .route-btn-title {
+      font-size: 0.81rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .route-btn-desc {
+      font-size: 0.71rem;
+      color: var(--text-dim);
+      line-height: 1.35;
+    }
+
+    .inspector-box {
+      flex: 1;
+      background: rgba(4, 12, 28, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 340px;
+    }
+
+    .inspector-header {
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.25);
+      padding-bottom: 6px;
+    }
+
+    .inspector-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+
+    .inspector-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .inspector-field {
+      font-size: 0.76rem;
+      line-height: 1.48;
+    }
+
+    .inspector-field strong {
+      color: #7dd3fc;
+      display: block;
+      font-size: 0.71rem;
+      margin-bottom: 1px;
+    }
+
+    .tables-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 7, 18, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      flex-direction: column;
+      padding: 20px 28px;
+      overflow-y: auto;
+    }
+
+    .tables-modal.open { display: flex; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-glow);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(2, 7, 18, 0.97);
+      z-index: 10;
+    }
+
+    .table-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-pill {
+      background: rgba(12, 32, 66, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-pill.active, .tab-pill:hover {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .table-section {
+      margin-bottom: 26px;
+      background: rgba(8, 22, 46, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .table-section h2 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .data-table-wrap { overflow-x: auto; }
+
+    table.pro-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+
+    table.pro-table th {
+      background: rgba(0, 140, 255, 0.2);
+      color: #7dd3fc;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid rgba(56, 139, 253, 0.25);
+      white-space: nowrap;
+    }
+
+    table.pro-table td {
+      padding: 10px 12px;
+      border: 1px solid rgba(56, 139, 253, 0.18);
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+
+    table.pro-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    table.pro-table tr:hover td {
+      background: rgba(0, 240, 255, 0.07);
+    }
+
+    .close-modal-btn {
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid var(--rose);
+      color: #fecdd3;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .close-modal-btn:hover { background: rgba(244, 63, 94, 0.4); }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes radarExpand {
+      0% { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(13); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>AI 工程全棧技術中樞 · 架構決策與實戰防伏總覽</h1>
+      <span class="brand-tag">TABLE 1 — 5 全棧戰術雷達</span>
+    </div>
+
+    <div class="header-controls">
+      <div class="scan-modes" id="scan-modes">
+        <button class="mode-btn active" data-mode="all">📡 全域掃描</button>
+        <button class="mode-btn" data-mode="privacy">🔒 高私隱優先</button>
+        <button class="mode-btn" data-mode="beginner">🚀 新手推薦</button>
+      </div>
+      <div class="clock-box" id="live-clock">00:00:00</div>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-card" style="--accent: #00f0ff;" onclick="openTablesModal('t1')">
+      <div class="kpi-top">
+        <span>TABLE 1 · 部署與大腦架構</span>
+        <span class="kpi-link">對比表 ↗</span>
+      </div>
+      <div class="kpi-main">
+        <div class="kpi-num">4<span>種模式</span></div>
+        <div class="kpi-sub">雲端 API vs 本地推理</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: #a855f7;" onclick="openTablesModal('t2')">
+      <div class="kpi-top">
+        <span>TABLE 2 · Agent 工作流分工</span>
+        <span class="kpi-link">對比表 ↗</span>
+      </div>
+      <div class="kpi-main">
+        <div class="kpi-num">6<span>種模式</span></div>
+        <div class="kpi-sub">流水線 / 路由 / 主管派工</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: #3b82f6;" onclick="openTablesModal('t3')">
+      <div class="kpi-top">
+        <span>TABLE 3 · 前端建置與框架</span>
+        <span class="kpi-link">對比表 ↗</span>
+      </div>
+      <div class="kpi-main">
+        <div class="kpi-num">5<span>大框架</span></div>
+        <div class="kpi-sub">Vite / Next.js / Astro</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: #10b981;" onclick="openTablesModal('t4')">
+      <div class="kpi-top">
+        <span>TABLE 4 · 後端資料庫與部署</span>
+        <span class="kpi-link">對比表 ↗</span>
+      </div>
+      <div class="kpi-main">
+        <div class="kpi-num">6<span>層服務</span></div>
+        <div class="kpi-sub">BaaS / SQL / 向量庫 / n8n</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: #f43f5e;" onclick="openTablesModal('t5')">
+      <div class="kpi-top">
+        <span>TABLE 5 · AI 寫 Code 防伏鐵律</span>
+        <span class="kpi-link">對比表 ↗</span>
+      </div>
+      <div class="kpi-main">
+        <div class="kpi-num">6<span>條底線</span></div>
+        <div class="kpi-sub">Git 存檔 / .env / 成本上限</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+
+    <aside class="panel">
+      <div class="panel-title">
+        <span>🛡️ TABLE 5 · 實戰防伏安全自檢</span>
+        <span class="badge" style="cursor:pointer;" onclick="openTablesModal('t5')">詳情 ↗</span>
+      </div>
+
+      <div class="safety-score-box">
+        <div class="score-ring" id="score-ring" style="--pct: 100%;">
+          <span class="score-val" id="score-text">100%</span>
+        </div>
+        <div>
+          <div style="font-size:0.84rem; font-weight:700; color:#fff;" id="safety-status">🟢 工程防護滿載</div>
+          <div style="font-size:0.71rem; color:var(--text-dim); margin-top:2px;">勾選已落實嘅習慣，實時評估翻車風險</div>
+        </div>
+      </div>
+
+      <div class="checklist" id="safety-checklist">
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">1. 版本控制（Git + GitHub）</span>
+            <span class="check-desc">「打機 Save / 讀檔點」：每完成細功能即 Commit，大改前開新 Branch</span>
+          </div>
+        </label>
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">2. 密鑰與敏感資料隔離（.env & .gitignore）</span>
+            <span class="check-desc">API Key 放環境變數，確認 .gitignore 有寫入 .env，唔好 Push 上 GitHub</span>
+          </div>
+        </label>
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">3. 範圍控制與分步拆解</span>
+            <span class="check-desc">一次只叫 AI 做一件細事：先出 UI → 再接 API → 再加錯誤處理</span>
+          </div>
+        </label>
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">4. 界定「唔畀掂」嘅檔案／資料</span>
+            <span class="check-desc">排除機密／客戶資料夾；講明「只改指定檔案，其他唔好動」</span>
+          </div>
+        </label>
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">5. 驗證與測試（唔好盲信「搞掂晒」）</span>
+            <span class="check-desc">親手跑正常流程同異常情況（例如空輸入、斷網、無權限）</span>
+          </div>
+        </label>
+        <label class="check-item checked">
+          <input type="checkbox" checked onchange="updateSafetyScore()" />
+          <div>
+            <span class="check-title">6. 成本與用量防線</span>
+            <span class="check-desc">設每月 Spend Limit / 額度上限；Agent 循環設最大重試次數</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="panel-title" style="margin-top:2px;">
+        <span>📊 全棧 27 項能力分佈</span>
+        <span class="badge">共 5 表</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label"><span>T1 部署與隱私架構 (4項)</span><span>4</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:66%; background:#00f0ff;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>T2 Agent 分工模式 (6項)</span><span>6</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#a855f7;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>T3 前端框架選型 (5項)</span><span>5</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:83%; background:#3b82f6;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>T4 後端與數據庫部署 (6項)</span><span>6</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#10b981;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>T5 工程防伏習慣 (6項)</span><span>6</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#f43f5e;"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="panel radar-stage">
+      <div class="radar-toolbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="view-switch-btn" onclick="openTablesModal('all')">
+            📊 完整 5 大表格總覽檢視
+          </button>
+          <span style="font-size:0.74rem; color:var(--text-dim);">點擊任意節點查看詳情 · 雷達自動感應掃描</span>
+        </div>
+
+        <div class="radar-legend">
+          <span><i class="legend-dot" style="background:var(--cyan);"></i>雷達掃描感應</span>
+          <span><i class="legend-dot" style="background:#fde047;"></i>實戰路線連線</span>
+        </div>
+      </div>
+
+      <div class="radar-arena" id="radar-arena">
+        <div class="radar-overlay">
+          <div class="radar-circle c1"></div>
+          <div class="radar-circle c2"></div>
+          <div class="radar-circle c3"></div>
+          <div class="radar-crosshair-h"></div>
+          <div class="radar-crosshair-v"></div>
+          <div class="radar-pulse-ring"></div>
+          <div class="radar-sweep"></div>
+        </div>
+
+        <svg id="route-svg"></svg>
+
+        <div class="stack-layer">
+          <div class="layer-header">
+            <span>LAYER 01 · TABLE 1：AI 部署與使用架構（定「大腦喺邊、點樣執行」）</span>
+            <span style="cursor:pointer; color:var(--cyan);" onclick="openTablesModal('t1')">展開 T1 詳表 ↗</span>
+          </div>
+          <div class="nodes-row" id="layer-t1"></div>
+        </div>
+
+        <div class="stack-layer">
+          <div class="layer-header">
+            <span>LAYER 02 · TABLE 2：AI Agent 工作流與分工模式（定「點樣拆工、點樣驗收」）</span>
+            <span style="cursor:pointer; color:var(--cyan);" onclick="openTablesModal('t2')">展開 T2 詳表 ↗</span>
+          </div>
+          <div class="nodes-row" id="layer-t2"></div>
+        </div>
+
+        <div class="stack-layer">
+          <div class="layer-header">
+            <span>LAYER 03 · TABLE 3：前端建置與網站框架（定「個畫面同介面點起」）</span>
+            <span style="cursor:pointer; color:var(--cyan);" onclick="openTablesModal('t3')">展開 T3 詳表 ↗</span>
+          </div>
+          <div class="nodes-row" id="layer-t3"></div>
+        </div>
+
+        <div class="stack-layer">
+          <div class="layer-header">
+            <span>LAYER 04 · TABLE 4：後端、資料庫與部署平台（定「資料存喺邊、點樣放上網」）</span>
+            <span style="cursor:pointer; color:var(--cyan);" onclick="openTablesModal('t4')">展開 T4 詳表 ↗</span>
+          </div>
+          <div class="nodes-row" id="layer-t4"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-title">
+        <span>🧭 實戰架構一鍵連線</span>
+        <span class="badge" style="cursor:pointer;" onclick="clearRoute()">清除連線</span>
+      </div>
+
+      <div class="route-btns">
+        <button class="route-btn" data-route="mvp" onclick="activateRoute('mvp', this)">
+          <div class="route-btn-title">
+            <span>🚀 小白極速 MVP 路線</span>
+            <span style="font-size:0.7rem; color:#fde047;">快手上線</span>
+          </div>
+          <div class="route-btn-desc">純雲端 API + 順序流水線 + Vite + 一站式後端 + 網頁託管</div>
+        </button>
+
+        <button class="route-btn" data-route="privacy" onclick="activateRoute('privacy', this)">
+          <div class="route-btn-title">
+            <span>🔒 100% 斷網高私隱路線</span>
+            <span style="font-size:0.7rem; color:#6ee7b7;">零外流</span>
+          </div>
+          <div class="route-btn-desc">本地 Agent＋本地模型 + 評估優化循環 + Vite + SQL 資料庫</div>
+        </button>
+
+        <button class="route-btn" data-route="automation" onclick="activateRoute('automation', this)">
+          <div class="route-btn-title">
+            <span>🤖 自動化 Agent 流水線</span>
+            <span style="font-size:0.7rem; color:#c4b5fd;">少寫 Code</span>
+          </div>
+          <div class="route-btn-desc">純雲端 API + 路由分流 + 向量資料庫 + 長時間伺服器 + 工作流引擎</div>
+        </button>
+      </div>
+
+      <div class="panel-title" style="margin-top:2px;">
+        <span>🔍 雷達節點終端檢測</span>
+        <span class="badge" id="inspector-table-badge">TABLE 1</span>
+      </div>
+
+      <div class="inspector-box" id="inspector-box"></div>
+    </aside>
+  </main>
+
+  <div class="tables-modal" id="tables-modal">
+    <div class="modal-header">
+      <div>
+        <h2 style="font-size:1.2rem; color:#fff;">📑 AI 工程全棧技術與工程清單（TABLE 1 至 TABLE 5 完整對照表）</h2>
+        <p style="font-size:0.76rem; color:var(--text-dim); margin-top:3px;">完整保留全部 5 張表格所有欄位、比喻、好處、缺點與防伏做法</p>
+      </div>
+      <button class="close-modal-btn" onclick="closeTablesModal()">✕ 返回雷達大屏</button>
+    </div>
+
+    <div class="table-tabs" id="modal-tabs">
+      <button class="tab-pill active" onclick="filterModalTables('all', this)">全部顯示 (TABLE 1–5)</button>
+      <button class="tab-pill" onclick="filterModalTables('t1', this)">TABLE 1：部署與使用架構</button>
+      <button class="tab-pill" onclick="filterModalTables('t2', this)">TABLE 2：Agent 工作流模式</button>
+      <button class="tab-pill" onclick="filterModalTables('t3', this)">TABLE 3：前端建置與框架</button>
+      <button class="tab-pill" onclick="filterModalTables('t4', this)">TABLE 4：後端資料庫與部署</button>
+      <button class="tab-pill" onclick="filterModalTables('t5', this)">TABLE 5：實戰防伏與工程習慣</button>
+    </div>
+
+    <div id="modal-tables-container"></div>
+  </div>
+
+  <script>
+    const TECH_DATA = {
+      t1: [
+        {
+          id: "T1-01",
+          table: "TABLE 1",
+          name: "1. 純雲端 API",
+          alias: "OpenAI / Gemini / DeepSeek API",
+          badge: "☁️",
+          tags: ["beginner"],
+          fields: {
+            "俗稱 / 常見代表": "OpenAI API、Gemini API、DeepSeek API、OpenRouter",
+            "思考運算（模型）喺邊？": "☁️ 雲端伺服器",
+            "檔案與指令（執行）喺邊？": "☁️ 由你嘅程式自行處理",
+            "資料私隱與安全": "⚠️ 中低：Prompt 同輸入資料會傳去第三方雲端伺服器（視乎廠商私隱條款）",
+            "硬件要求與成本": "💻 極低：普通電腦／手機都用到，按 Token 用量收費",
+            "可唔可以畀自己個 App 當 API 呼叫？": "✅ 可以（最標準、最穩定嘅做法）"
+          }
+        },
+        {
+          id: "T1-02",
+          table: "TABLE 1",
+          name: "2. 本地模型推理",
+          alias: "真本地模型 · Ollama / LM Studio",
+          badge: "🔒",
+          tags: ["privacy"],
+          fields: {
+            "俗稱 / 常見代表": "真本地模型：Ollama、LM Studio、vLLM（用自己 GPU 跑）",
+            "思考運算（模型）喺邊？": "🖥️ 你部機張 Display 卡 / RAM",
+            "檔案與指令（執行）喺邊？": "🖥️ 你部機本地",
+            "資料私隱與安全": "🔒 最高：100% 離線運作，資料完全唔會離開你部電腦",
+            "硬件要求與成本": "🔥 高：需要大 VRAM 顯卡（買卡一次過貴，用電平）",
+            "可唔可以畀自己個 App 當 API 呼叫？": "✅ 可以（Ollama 本身會喺本地開一個 localhost:11434 兼容 API 畀你個 App 接）"
+          }
+        },
+        {
+          id: "T1-03",
+          table: "TABLE 1",
+          name: "3. 本地 Agent＋雲端模型",
+          alias: "「假本地」· WorkBuddy / Cursor",
+          badge: "⚡",
+          tags: ["beginner"],
+          fields: {
+            "俗稱 / 常見代表": "你講嘅「假本地」：WorkBuddy（預設模式）、Claude Code、Cursor",
+            "思考運算（模型）喺邊？": "☁️ 雲端伺服器（平台內置或自選雲端模型）",
+            "檔案與指令（執行）喺邊？": "🖥️ 你部機本地（直接讀寫你個 Folder、跑終端機指令）",
+            "資料私隱與安全": "⚠️ 中等：檔案存喺本地，但 AI 讀取到嘅代碼／文件片段會送上雲端做推理",
+            "硬件要求與成本": "💻 低：唔食顯卡，消耗平台積分或雲端 API 額度",
+            "可唔可以畀自己個 App 當 API 呼叫？": "❌ 唔可以（平台只係操作工具，唔會出對外 API Key 畀你個 App 扣積分）"
+          }
+        },
+        {
+          id: "T1-04",
+          table: "TABLE 1",
+          name: "4. 本地 Agent＋本地模型",
+          alias: "WorkBuddy / Cline ＋ Ollama",
+          badge: "🛡️",
+          tags: ["privacy"],
+          fields: {
+            "俗稱 / 常見代表": "WorkBuddy / Cline ＋ 駁本地 Ollama",
+            "思考運算（模型）喺邊？": "🖥️ 你部機張 Display 卡 / RAM",
+            "檔案與指令（執行）喺邊？": "🖥️ 你部機本地",
+            "資料私隱與安全": "🔒 最高：既有 Agent 自動化操作本地檔案能力，又做到 100% 斷網零外流",
+            "硬件要求與成本": "🔥 高：靠自己張顯卡（效果受限於本地細模型智商，寫複雜 Code 較易出錯）",
+            "可唔可以畀自己個 App 當 API 呼叫？": "❌ 唔需要經 Agent（直接由你個 App 接去第 2 項嘅本地 Ollama API 就得）"
+          }
+        }
+      ],
+      t2: [
+        {
+          id: "T2-01",
+          table: "TABLE 2",
+          name: "1. 單一自主 Agent",
+          alias: "「全能一個人團隊」（一人包辦）",
+          badge: "🧠",
+          tags: ["beginner"],
+          fields: {
+            "俗稱／人話比喻": "「全能一個人團隊」（一人包辦）",
+            "運作方式（點樣行？）": "畀一個 AI 目標同工具，佢自己諗步驟、自己揀工具、做到自己覺得完成為止。",
+            "主要好處 ✅": "• 最靈活：唔使預先寫死流程，識得執生\n• 開發最快：設計簡單，適合探索性任務",
+            "缺點／要注意 ⚠️": "• 最難控制：易兜圈、燒爆 Token\n• 穩定性較低，出錯難知邊步出事",
+            "典型例子": "自己上網搵料再寫報告、自動修 Bug 直到跑通測試"
+          }
+        },
+        {
+          id: "T2-02",
+          table: "TABLE 2",
+          name: "2. 順序流水線",
+          alias: "「工廠生產線」（一步接一步）",
+          badge: "⛓️",
+          tags: ["beginner", "privacy"],
+          fields: {
+            "俗稱／人話比喻": "「工廠生產線」（一步接一步）",
+            "運作方式（點樣行？）": "任務拆成固定步驟：Agent A → B → C，上一個嘅輸出直接做下一個嘅輸入。",
+            "主要好處 ✅": "• 準確度高：每個 AI 只需專注做一件簡單事\n• 極易 Debug：邊個站出錯一眼睇穿",
+            "缺點／要注意 ⚠️": "• 較慢（高延遲）：要等上一步做完先到下一步\n• 唔識跳步或轉彎",
+            "典型例子": "先搵資料 → 再寫大綱 → 寫初稿 → 潤色排版"
+          }
+        },
+        {
+          id: "T2-03",
+          table: "TABLE 2",
+          name: "3. 路由分流",
+          alias: "「醫院分流站／客服總機」",
+          badge: "🔀",
+          tags: ["beginner"],
+          fields: {
+            "俗稱／人話比喻": "「醫院分流站／客服總機」（先分類再轉介）",
+            "運作方式（點樣行？）": "第一個 AI 負責判斷問題類型，再派去對應嘅「專科 Agent」或唔同價錢嘅模型。",
+            "主要好處 ✅": "• 慳錢又快：簡單問題交畀平價細模型，難題先交畀旗艦大模型\n• 專科專精：唔會一個 Prompt 硬食所有情況",
+            "缺點／要注意 ⚠️": "• 依賴分流準確度：一旦頭關分錯類，後面成條路行錯",
+            "典型例子": "客服系統（分流去退貨、技術支援、閒聊）；簡單問答 vs 寫 Code 分流"
+          }
+        },
+        {
+          id: "T2-04",
+          table: "TABLE 2",
+          name: "4. 並行分工",
+          alias: "「多線同步開工／會診」",
+          badge: "⚡",
+          tags: [],
+          fields: {
+            "俗稱／人話比喻": "「多線同步開工／會診」（一齊做再整合）",
+            "運作方式（點樣行？）": "同一時間開幾個 Agent 各自做獨立部分（或同一題做幾次投票），最後由一個 AI 匯總結果。",
+            "主要好處 ✅": "• 速度快：原本逐樣做要 30 秒，同時做可能 10 秒搞掂\n• 多角度／更穩陣：可同時做安全審查＋生成答案，或靠投票減低出錯",
+            "缺點／要注意 ⚠️": "• 同時間燒多倍 Token\n• 任務之間必須互不依賴先拆得開",
+            "典型例子": "同時翻譯多國語言；3 個 Agent 分別從安全、效能、風格審同一份 Code"
+          }
+        },
+        {
+          id: "T2-05",
+          table: "TABLE 2",
+          name: "5. 主管派工模式",
+          alias: "「Project Manager 帶隊」",
+          badge: "👔",
+          tags: [],
+          fields: {
+            "俗稱／人話比喻": "「Project Manager 帶隊」（動態拆解分工）",
+            "運作方式（點樣行？）": "由一個「主管 AI」睇完任務後，臨場決定要拆成幾多個子任務、派畀邊啲「工人 Agent」，最後收貨整合。",
+            "主要好處 ✅": "• 應付複雜變化：唔使預先寫死要拆幾多份工，每次按需要動態分工\n• 適合跨檔案、多來源大型任務",
+            "缺點／要注意 ⚠️": "• 架構最複雜、成本較高（主管思考本身都食 Token）\n• 主管拆錯工會連累成隊",
+            "典型例子": "改大型程式（自動判斷要改邊 5 個檔案並派工）；深度市場調研"
+          }
+        },
+        {
+          id: "T2-06",
+          table: "TABLE 2",
+          name: "6. 評估－優化循環",
+          alias: "「作者寫稿＋嚴格編輯退稿」",
+          badge: "🔄",
+          tags: ["privacy"],
+          fields: {
+            "俗稱／人話比喻": "「作者寫稿 ＋ 嚴格編輯退稿」（做完再改直到達標）",
+            "運作方式（點樣行？）": "生成 AI 交貨 → 審核 AI 按標準打分同寫評語 → 唔合格就打回頭重改，直到合格為止。",
+            "主要好處 ✅": "• 成品品質最高：模擬人類反覆修改，明顯好過一次過生成\n• 適合有明確標準嘅任務",
+            "缺點／要注意 ⚠️": "• 最慢同最燒錢：來回改幾次就乘幾倍成本\n• 一定要設上限（例如最多改 3 次），否則會無限循環",
+            "典型例子": "寫 Code → 跑測試失敗 → 根據錯誤訊息改 Code；翻譯後對照原文反覆潤色"
+          }
+        }
+      ],
+      t3: [
+        {
+          id: "T3-01",
+          table: "TABLE 3",
+          name: "1. Vite",
+          alias: "快靚正嘅廚房爐具＋切菜機",
+          badge: "⚡",
+          tags: ["beginner", "privacy"],
+          fields: {
+            "定位（係乜嘢？）": "前端建置與開發工具（Build Tool / Dev Server）",
+            "小白解釋（人話版）": "唔算完整網站框架，而係幫你極速開工同打包嘅引擎（可配 React、Vue、Svelte 等）。好似「快靚正嘅廚房爐具＋切菜機」，食材同食譜自己決定。",
+            "渲染／運作重點": "預設多數做前端 SPA（單頁應用，靠瀏覽器 JS 渲染畫面）；改 code 睇畫面極快。",
+            "適合邊種項目？": "內部工具、Dashboard、後台管理、純前端 App、學 React/Vue 起步。",
+            "配合 AI 寫嘢／做項目感受": "結構單純、少「隱藏魔法」，AI 出錯較易 debug，適合自己砌前端或接獨立後端／API。"
+          }
+        },
+        {
+          id: "T3-02",
+          table: "TABLE 3",
+          name: "2. Next.js",
+          alias: "全端 React 框架",
+          badge: "▲",
+          tags: ["beginner"],
+          fields: {
+            "定位（係乜嘢？）": "全端 React 框架",
+            "小白解釋（人話版）": "建基於 React 嘅「一站式全能工廠」，連路由、伺服器渲染、API 路由都包埋。功能齊全，但規矩同概念較多。",
+            "渲染／運作重點": "支援 SSR（伺服器渲染）、SSG（靜態生成）、ISR、Server Components 同 Route Handlers。",
+            "適合邊種項目？": "公開網站、SaaS 產品、電商、需要 SEO 同前後端一齊寫嘅 React 項目。",
+            "配合 AI 寫嘢／做項目感受": "生態最龐大、AI 訓練資料最多；但概念多，有時 AI 寫 App Router 會撈亂 Server/Client 邊界。"
+          }
+        },
+        {
+          id: "T3-03",
+          table: "TABLE 3",
+          name: "3. Astro",
+          alias: "內容優先（Content-first）網站框架",
+          badge: "🚀",
+          tags: ["beginner"],
+          fields: {
+            "定位（係乜嘢？）": "內容優先（Content-first）網站框架",
+            "小白解釋（人話版）": "專為「睇內容為主」嘅網站而設，預設唔塞多餘 JavaScript 畀瀏覽器，邊忽需要互動先局部載入。好似報紙印刷廠，快、輕、SEO 靚。",
+            "渲染／運作重點": "強項係靜態生成（SSG）同 Islands 架構，亦可混用 React / Vue / Svelte 組件。",
+            "適合邊種項目？": "網誌（Blog）、教學文件、產品介紹頁、Landing Page、內容型網站。",
+            "配合 AI 寫嘢／做項目感受": "結構清晰、載入快，做靜態／內容站好穩陣，唔使為簡單頁面背起成個重型前端框架。"
+          }
+        },
+        {
+          id: "T3-04",
+          table: "TABLE 3",
+          name: "4. Nuxt",
+          alias: "全端 Vue 框架",
+          badge: "💚",
+          tags: [],
+          fields: {
+            "定位（係乜嘢？）": "全端 Vue 框架",
+            "小白解釋（人話版）": "好似 Vue 陣營嘅 Next.js，幫你搞掂路由、伺服器渲染同全端結構，但底層用 Vue 寫。",
+            "渲染／運作重點": "支援 SSR、SSG、CSR 按頁／路由彈性配置。",
+            "適合邊種項目？": "鍾意用 Vue 寫全端網站、需要 SEO 嘅 Vue 項目。",
+            "配合 AI 寫嘢／做項目感受": "如果你／團隊本身慣用 Vue，會比硬上 React 順手好多。"
+          }
+        },
+        {
+          id: "T3-05",
+          table: "TABLE 3",
+          name: "5. SvelteKit",
+          alias: "全端 Svelte 框架",
+          badge: "🧡",
+          tags: [],
+          fields: {
+            "定位（係乜嘢？）": "全端 Svelte 框架",
+            "小白解釋（人話版）": "用 Svelte 寫法嘅全端框架，語法貼近原生 HTML/CSS/JS，樣板碼少，寫起嚟通常較輕巧。",
+            "渲染／運作重點": "支援 SSR、SSG、SPA 及多平台 Adapter 部署。",
+            "適合邊種項目？": "中小型 Web App、互動介面、追求簡潔寫法嘅項目。",
+            "配合 AI 寫嘢／做項目感受": "寫法簡潔易讀，但整體市佔同 AI 常見範本比 Next.js／Vite 少少。"
+          }
+        }
+      ],
+      t4: [
+        {
+          id: "T4-01",
+          table: "TABLE 4",
+          name: "1. 一站式後端服務 (BaaS)",
+          alias: "Supabase、Firebase、Appwrite",
+          badge: "🟢",
+          tags: ["beginner"],
+          fields: {
+            "常見代表（主流選擇）": "Supabase、Firebase、Appwrite",
+            "小白人話解釋（佢幫你做乜？）": "「即開即用嘅現成後台＋倉庫」。唔使自己由零寫登入系統、資料庫同檔案儲存，開個 Account 就有現成 API 駁去你個 Vite / Next.js 網頁。",
+            "幾時／點解要用？": "做會員登入（Google/Email 登入）、存用戶資料、存對話紀錄，想快手上線 MVP。",
+            "上手難度 & 成本感覺": "🟢 低：免費額度好夠用，AI 最識寫 Supabase 整合 Code。"
+          }
+        },
+        {
+          id: "T4-02",
+          table: "TABLE 4",
+          name: "2. 關聯式資料庫 (SQL DB)",
+          alias: "PostgreSQL（Neon、Supabase 內置）、MySQL",
+          badge: "🗄️",
+          tags: ["privacy"],
+          fields: {
+            "常見代表（主流選擇）": "PostgreSQL（Neon、Supabase 內置）、MySQL",
+            "小白人話解釋（佢幫你做乜？）": "「超嚴謹嘅大型 Excel 帳簿」。用表格（Row & Column）整齊儲存所有結構化資料，資料之間有清晰關係，唔易亂。",
+            "幾時／點解要用？": "任何正式系統（用戶帳號、訂單、訂閱狀態、任務紀錄）嘅核心倉庫。",
+            "上手難度 & 成本感覺": "🟡 中：配合 ORM 工具（如 Prisma / Drizzle）畀 AI 寫，唔使手寫複雜 SQL。"
+          }
+        },
+        {
+          id: "T4-03",
+          table: "TABLE 4",
+          name: "3. 向量資料庫 (Vector DB)",
+          alias: "pgvector、Pinecone、Qdrant、Chroma",
+          badge: "🧬",
+          tags: ["privacy"],
+          fields: {
+            "常見代表（主流選擇）": "pgvector（Supabase 內置）、Pinecone、Qdrant、Chroma",
+            "小白人話解釋（佢幫你做乜？）": "「按『意思』而唔係死字眼搵嘢嘅記憶庫」。將 PDF、公司文件變成數字向量存起，做 RAG 必備。",
+            "幾時／點解要用？": "想 AI 識得答你公司內部文件、知識庫、大量筆記，而唔係靠死背或亂作。",
+            "上手難度 & 成本感覺": "🟡 中：初學直接用 Supabase 開 pgvector 最省事，唔使開多一個平台。"
+          }
+        },
+        {
+          id: "T4-04",
+          table: "TABLE 4",
+          name: "4. 網頁／全端託管平台",
+          alias: "Vercel、Cloudflare Pages / Workers、Netlify",
+          badge: "🌐",
+          tags: ["beginner"],
+          fields: {
+            "常見代表（主流選擇）": "Vercel、Cloudflare Pages / Workers、Netlify",
+            "小白人話解釋（佢幫你做乜？）": "「幫你將網站放上網畀全世界睇嘅自動機房」。連去你個 GitHub，每次改完 Code Push 上去，佢自動幫你打包同更新網址。",
+            "幾時／點解要用？": "將 TABLE 3 整好嘅 Vite、Next.js、Astro 網站正式放上網。",
+            "上手難度 & 成本感覺": "🟢 極低：個人／初期項目幾乎免費，幾分鐘就出到正式網址。"
+          }
+        },
+        {
+          id: "T4-05",
+          table: "TABLE 4",
+          name: "5. 後端／長時間任務伺服器",
+          alias: "Railway、Render、Fly.io、VPS",
+          badge: "🖥️",
+          tags: ["privacy"],
+          fields: {
+            "常見代表（主流選擇）": "Railway、Render、Fly.io、VPS (DigitalOcean / AWS)",
+            "小白人話解釋（佢幫你做乜？）": "「24 小時長開嘅雲端電腦」。唔似 Vercel 每次請求行幾秒就停，呢度可以長駐跑 Python、定時爬蟲、或者行得耐嘅 AI Agent 流水線。",
+            "幾時／點解要用？": "當你個 TABLE 2 Agent 工作流要跑幾分鐘、定時自動執行任務、或要用 Python 寫後端。",
+            "上手難度 & 成本感覺": "🟡 中：Railway / Render 介面好小白友善，月費約幾美金起步。"
+          }
+        },
+        {
+          id: "T4-06",
+          table: "TABLE 4",
+          name: "6. 視覺化工作流引擎",
+          alias: "n8n、Dify、Coze（扣子）、Make",
+          badge: "🧩",
+          tags: ["beginner"],
+          fields: {
+            "常見代表（主流選擇）": "n8n、Dify、Coze（扣子）、Make",
+            "小白人話解釋（佢幫你做乜？）": "「唔使寫咁多 Code 嘅拖拉積木自動化平台」。用連線圖將「收 Email → 問 AI → 寫入 Google Sheet → 發 WhatsApp」串埋一齊。",
+            "幾時／點解要用？": "想快速整內部自動化流程、試跑 TABLE 2 嘅多 Agent 分工，或者唔想自己維護成套後端。",
+            "上手難度 & 成本感覺": "🟢 低：Dify 特別適合整 AI 知識庫同 Agent；n8n 駁外部工具最強。"
+          }
+        }
+      ],
+      t5: [
+        {
+          id: "T5-01",
+          table: "TABLE 5",
+          name: "1. 版本控制（Git + GitHub）",
+          alias: "「打機 Save / 讀檔點」",
+          fields: {
+            "小白人話解釋（點解重要？）": "「打機 Save / 讀檔點」。AI 改 Code 改到炒車嗰陣，一鍵退返去啱啱正常嗰個版本，唔使喊住搵返舊 Code。",
+            "實戰做法／好習慣 ✅": "每完成一個小功能就 Commit 一次；試新嘢／大改前開新 Branch，唔好喺主線亂改。",
+            "唔做會點？⚠️": "AI 一句「幫我重構成個檔案」就可能刪走原本做到一半嘅邏輯，仲要搵唔返。"
+          }
+        },
+        {
+          id: "T5-02",
+          table: "TABLE 5",
+          name: "2. 密鑰與敏感資料隔離（.env & .gitignore）",
+          alias: "「唔好將屋企鎖匙同銀行密碼貼喺大門外」",
+          fields: {
+            "小白人話解釋（點解重要？）": "「唔好將屋企鎖匙同銀行密碼貼喺大門外」。API Key、資料庫密碼一定要放環境變數，唔好硬寫入 Code。",
+            "實戰做法／好習慣 ✅": "密鑰放 .env；確認 .gitignore 有寫入 .env，絕對唔好 Push 上 GitHub 或公開 Repo。",
+            "唔做會點？⚠️": "API Key 洩漏隨時俾人拎去狂刷額度，甚至連累資料庫被偷／改。"
+          }
+        },
+        {
+          id: "T5-03",
+          table: "TABLE 5",
+          name: "3. 範圍控制與分步拆解",
+          alias: "一次只叫 AI 做一件細事",
+          fields: {
+            "小白人話解釋（點解重要？）": "AI 最怕「一野改十個檔案、順便執埋成個架構」。一次只叫佢做一件細事，成功率高好多。",
+            "實戰做法／好習慣 ✅": "先講清楚目標、限制同預期結果；分階段做（先出 UI → 再接 API → 再加錯誤處理），每步測試完先下一步。",
+            "唔做會點？⚠️": "一次改太多地方，一旦出 Bug 根本唔知係邊一忽引起，越改越亂。"
+          }
+        },
+        {
+          id: "T5-04",
+          table: "TABLE 5",
+          name: "4. 界定「唔畀掂」嘅檔案／資料",
+          alias: "隔離機密與核心設定檔",
+          fields: {
+            "小白人話解釋（點解重要？）": "本地 Agent 讀寫能力強，但冇人提醒佢就可能誤讀機密檔或改到設定檔。",
+            "實戰做法／好習慣 ✅": "排除 .env、密碼／客戶／機密文件資料夾；講明「只改指定檔案，其他唔好動」。",
+            "唔做會點？⚠️": "敏感資料意外被送去雲端模型推理，或者核心設定檔被意外覆蓋。"
+          }
+        },
+        {
+          id: "T5-05",
+          table: "TABLE 5",
+          name: "5. 驗證與測試（唔好盲信「搞掂晒」）",
+          alias: "親手跑正常與異常測試",
+          fields: {
+            "小白人話解釋（點解重要？）": "AI 講「已完成／已修復」好多時只係表面睇落啱，實際一按掣就報錯。",
+            "實戰做法／好習慣 ✅": "叫 AI 寫埋測試／檢查清單，自己親自跑一次正常流程同異常情況（例如空輸入、斷網、無權限）。",
+            "唔做會點？⚠️": "帶住暗病上線，正式用嗰陣先發現核心功能行唔通。"
+          }
+        },
+        {
+          id: "T5-06",
+          table: "TABLE 5",
+          name: "6. 成本與用量防線",
+          alias: "設 Spend Limit 與最大重試次數",
+          fields: {
+            "小白人話解釋（點解重要？）": "雲端 API 同 Agent 循環好易「唔覺意燒錢」，尤其有 Loop 或高頻呼叫時。",
+            "實戰做法／好習慣 ✅": "喺 API 平台設每月 Spend Limit / 額度上限；Agent 循環設最大重試次數；測試階段先用平／快模型。",
+            "唔做會點？⚠️": "寫錯 Loop 或測試太密，一晚燒幾十／幾百蚊都唔奇。"
+          }
+        }
+      ]
+    };
+
+    const ROUTES = {
+      mvp: ["T1-01", "T2-02", "T3-01", "T4-01", "T4-04"],
+      privacy: ["T1-04", "T2-06", "T3-01", "T4-02"],
+      automation: ["T1-01", "T2-03", "T4-03", "T4-05", "T4-06"]
+    };
+
+    let activeRoute = null;
+
+    function renderRadarNodes() {
+      ["t1", "t2", "t3", "t4"].forEach(layerKey => {
+        const container = document.getElementById(`layer-${layerKey}`);
+        container.innerHTML = "";
+        TECH_DATA[layerKey].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "tech-node";
+          el.id = `node-${item.id}`;
+          el.dataset.id = item.id;
+          el.dataset.tags = (item.tags || []).join(",");
+          el.innerHTML = `
+            <div class="node-top">
+              <span class="node-id">${item.id}</span>
+              <span class="node-badge">${item.badge}</span>
+            </div>
+            <div class="node-name" title="${item.name}">${item.name}</div>
+            <div class="node-sub" title="${item.alias}">${item.alias}</div>
+          `;
+          el.addEventListener("click", () => inspectNode(item));
+          container.appendChild(el);
+        });
+      });
+      inspectNode(TECH_DATA.t1[0]);
+    }
+
+    function inspectNode(item) {
+      document.getElementById("inspector-table-badge").textContent = `${item.table} · ${item.id}`;
+      const box = document.getElementById("inspector-box");
+      let fieldsHtml = "";
+      for (const [k, v] of Object.entries(item.fields)) {
+        fieldsHtml += `
+          <div class="inspector-field">
+            <strong>${k}</strong>
+            <div>${v.replace(/\n/g, "<br>")}</div>
+          </div>
+        `;
+      }
+      box.innerHTML = `
+        <div class="inspector-header">
+          <div class="inspector-tag">${item.id} // ${item.alias}</div>
+          <div class="inspector-title">${item.badge || ""} ${item.name}</div>
+        </div>
+        ${fieldsHtml}
+      `;
+    }
+
+    let sweepAngle = 0;
+    function animateRadarPing() {
+      sweepAngle = (sweepAngle + 1.0) % 360;
+      const arena = document.getElementById("radar-arena");
+      if (arena) {
+        const rect = arena.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        document.querySelectorAll(".tech-node").forEach(node => {
+          if (node.classList.contains("dimmed")) {
+            node.classList.remove("radar-ping");
+            return;
+          }
+          const nRect = node.getBoundingClientRect();
+          const nx = nRect.left + nRect.width / 2;
+          const ny = nRect.top + nRect.height / 2;
+
+          let deg = (Math.atan2(ny - cy, nx - cx) * 180 / Math.PI + 90 + 360) % 360;
+          let diff = (sweepAngle - deg + 360) % 360;
+          if (diff >= 0 && diff <= 28) {
+            node.classList.add("radar-ping");
+          } else {
+            node.classList.remove("radar-ping");
+          }
+        });
+      }
+      requestAnimationFrame(animateRadarPing);
+    }
+
+    document.getElementById("scan-modes").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-btn");
+      if (!btn) return;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.mode;
+
+      document.querySelectorAll(".tech-node").forEach(node => {
+        const tags = node.dataset.tags.split(",");
+        if (mode === "all" || tags.includes(mode)) {
+          node.classList.remove("dimmed");
+        } else {
+          node.classList.add("dimmed");
+        }
+      });
+    });
+
+    function activateRoute(routeKey, btnEl) {
+      if (activeRoute === routeKey) {
+        clearRoute();
+        return;
+      }
+      activeRoute = routeKey;
+      document.querySelectorAll(".route-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const ids = ROUTES[routeKey];
+      document.querySelectorAll(".tech-node").forEach(n => {
+        if (ids.includes(n.dataset.id)) {
+          n.classList.add("route-active");
+        } else {
+          n.classList.remove("route-active");
+        }
+      });
+
+      drawRouteLines(ids);
+      const firstItem = [...TECH_DATA.t1, ...TECH_DATA.t2, ...TECH_DATA.t3, ...TECH_DATA.t4].find(x => x.id === ids[0]);
+      if (firstItem) inspectNode(firstItem);
+    }
+
+    function clearRoute() {
+      activeRoute = null;
+      document.querySelectorAll(".route-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tech-node").forEach(n => n.classList.remove("route-active"));
+      document.getElementById("route-svg").innerHTML = "";
+    }
+
+    function drawRouteLines(ids) {
+      const svg = document.getElementById("route-svg");
+      const arena = document.getElementById("radar-arena");
+      svg.innerHTML = "";
+      if (!ids || ids.length < 2) return;
+
+      const aRect = arena.getBoundingClientRect();
+      const points = ids.map(id => {
+        const el = document.getElementById(`node-${id}`);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - aRect.left + r.width / 2,
+          y: r.top - aRect.top + r.height / 2
+        };
+      }).filter(Boolean);
+
+      if (points.length < 2) return;
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        d += ` L ${points[i].x} ${points[i].y}`;
+      }
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "route-line");
+      svg.appendChild(path);
+
+      points.forEach(pt => {
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", pt.x);
+        circle.setAttribute("cy", pt.y);
+        circle.setAttribute("r", "4.5");
+        circle.setAttribute("fill", "#fde047");
+        svg.appendChild(circle);
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if (activeRoute) drawRouteLines(ROUTES[activeRoute]);
+    });
+
+    function updateSafetyScore() {
+      const items = document.querySelectorAll("#safety-checklist .check-item");
+      let checkedCount = 0;
+      items.forEach(item => {
+        const cb = item.querySelector("input[type='checkbox']");
+        if (cb.checked) {
+          checkedCount++;
+          item.classList.add("checked");
+        } else {
+          item.classList.remove("checked");
+        }
+      });
+      const pct = Math.round((checkedCount / items.length) * 100);
+      const ring = document.getElementById("score-ring");
+      const text = document.getElementById("score-text");
+      const status = document.getElementById("safety-status");
+
+      ring.style.setProperty("--pct", `${pct}%`);
+      text.textContent = `${pct}%`;
+
+      if (pct === 100) {
+        text.style.color = "#10b981";
+        status.textContent = "🟢 工程防護滿載";
+      } else if (pct >= 67) {
+        text.style.color = "#f59e0b";
+        status.textContent = "🟡 存在局部翻車風險";
+      } else {
+        text.style.color = "#f43f5e";
+        status.textContent = "🔴 高危裸奔狀態！";
+      }
+    }
+
+    const TABLE_META = {
+      t1: {
+        title: "TABLE 1：AI 部署與使用架構（定「大腦喺邊、點樣執行」）",
+        headers: ["架構分類", "俗稱 / 常見代表", "思考運算（模型）喺邊？", "檔案與指令（執行）喺邊？", "資料私隱與安全", "硬件要求與成本", "可唔可以畀自己個 App 當 API 呼叫？"]
+      },
+      t2: {
+        title: "TABLE 2：AI Agent 工作流與分工模式（定「點樣拆工、點樣驗收」）",
+        headers: ["工作流模式", "俗稱／人話比喻", "運作方式（點樣行？）", "主要好處 ✅", "缺點／要注意 ⚠️", "典型例子"]
+      },
+      t3: {
+        title: "TABLE 3：前端建置與網站框架（定「個畫面同介面點起」）",
+        headers: ["工具 / 框架", "定位（係乜嘢？）", "小白解釋（人話版）", "渲染／運作重點", "適合邊種項目？", "配合 AI 寫嘢／做項目感受"]
+      },
+      t4: {
+        title: "TABLE 4：後端、資料庫與部署平台（定「資料存喺邊、點樣放上網」）",
+        headers: ["技術層面 / 服務分類", "常見代表（主流選擇）", "小白人話解釋（佢幫你做乜？）", "幾時／點解要用？", "上手難度 & 成本感覺"]
+      },
+      t5: {
+        title: "TABLE 5：AI 寫 Code 實戰防伏與工程習慣（定「點樣唔會改爛嘢、保住安全」）",
+        headers: ["防伏 / 工程重點", "小白人話解釋（點解重要？）", "實戰做法／好習慣 ✅", "唔做會點？⚠️"]
+      }
+    };
+
+    function renderFullTables() {
+      const container = document.getElementById("modal-tables-container");
+      container.innerHTML = "";
+
+      Object.keys(TABLE_META).forEach(key => {
+        const meta = TABLE_META[key];
+        const rows = TECH_DATA[key];
+
+        const thead = "<tr>" + meta.headers.map(h => `<th>${h}</th>`).join("") + "</tr>";
+        const tbody = rows.map(row => {
+          const firstCol = `<td><strong style="color:#fff;">${row.name}</strong></td>`;
+          const otherCols = meta.headers.slice(1).map(h => {
+            const val = row.fields[h] || "";
+            return `<td>${val.replace(/\n/g, "<br>")}</td>`;
+          }).join("");
+          return `<tr>${firstCol}${otherCols}</tr>`;
+        }).join("");
+
+        const sec = document.createElement("div");
+        sec.className = "table-section";
+        sec.dataset.table = key;
+        sec.innerHTML = `
+          <h2>${meta.title}</h2>
+          <div class="data-table-wrap">
+            <table class="pro-table">
+              <thead>${thead}</thead>
+              <tbody>${tbody}</tbody>
+            </table>
+          </div>
+        `;
+        container.appendChild(sec);
+      });
+    }
+
+    function openTablesModal(targetTable = "all") {
+      renderFullTables();
+      const modal = document.getElementById("tables-modal");
+      modal.classList.add("open");
+
+      const pills = document.querySelectorAll("#modal-tabs .tab-pill");
+      pills.forEach(p => p.classList.remove("active"));
+      const mapIdx = { all: 0, t1: 1, t2: 2, t3: 3, t4: 4, t5: 5 };
+      if (pills[mapIdx[targetTable]]) pills[mapIdx[targetTable]].classList.add("active");
+
+      filterModalTables(targetTable);
+    }
+
+    function closeTablesModal() {
+      document.getElementById("tables-modal").classList.remove("open");
+    }
+
+    function filterModalTables(target, pillEl) {
+      if (pillEl) {
+        document.querySelectorAll("#modal-tabs .tab-pill").forEach(p => p.classList.remove("active"));
+        pillEl.classList.add("active");
+      }
+      document.querySelectorAll(".table-section").forEach(sec => {
+        if (target === "all" || sec.dataset.table === target) {
+          sec.style.display = "block";
+        } else {
+          sec.style.display = "none";
+        }
+      });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("live-clock").textContent = now.toTimeString().split(" ")[0];
+    }
+
+    renderRadarNodes();
+    updateClock();
+    setInterval(updateClock, 1000);
+    requestAnimationFrame(animateRadarPing);
+  </script>
+</body>
+</html>
