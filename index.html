@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI 工程全棧技術中樞 × 100 大模型戰力圖鑑</title>
+<title>AI 工程全棧技術中樞 × 100 大模型圖鑑 × 學習路線圖</title>
 <style>
 
     :root {
@@ -100,7 +100,7 @@
     }
 
     .kpi-strip {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 14px 20px 6px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 14px 20px 6px;
     }
 
     .kpi-card {
@@ -367,7 +367,7 @@
 
     @media (max-width: 1180px) {
       .main-grid { grid-template-columns: 1fr; }
-      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .kpi-strip { grid-template-columns: repeat(4, 1fr); }
     }
   
 #wb-page-models{
@@ -488,26 +488,137 @@
 #wb-page-models .footlinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
 
 
+#wb-page-roadmap{
+    --rm-bg:#030914; --rm-panel:rgba(8,22,46,.82); --rm-card:rgba(12,32,66,.72);
+    --rm-line:rgba(56,139,253,.24); --rm-glow:rgba(0,229,255,.35);
+    --rm-cyan:#00f0ff; --rm-blue:#3b82f6; --rm-emerald:#10b981;
+    --rm-amber:#f59e0b; --rm-rose:#f43f5e; --rm-purple:#a855f7;
+    --rm-text:#e2f1ff; --rm-dim:#7da2c8;
+    --rm-mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+#wb-page-roadmap .bg-roadmap{
+    background-color:var(--rm-bg);
+    background-image:
+      radial-gradient(circle at 50% 30%,rgba(0,140,255,.16) 0%,transparent 60%),
+      linear-gradient(rgba(0,240,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.03) 1px,transparent 1px);
+    background-size:100% 100%,36px 36px,36px 36px;
+    color:var(--rm-text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;
+    min-height:100vh;overflow-x:hidden;
+  }
+#wb-page-roadmap .rm-wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+#wb-page-roadmap /* Hero */
+  header.rm-hero{
+    position:static;height:auto;z-index:auto;display:block;
+    padding:44px 0 30px;border:0;box-shadow:none;
+    background:linear-gradient(180deg,rgba(168,85,247,.10),transparent);
+    text-align:center;
+  }
+#wb-page-roadmap .rm-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:2px;color:var(--rm-cyan);border:1px solid var(--rm-glow);border-radius:99px;padding:5px 14px;background:rgba(0,240,255,.06);margin-bottom:14px}
+#wb-page-roadmap .rm-hero h1{font-size:2rem;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#fff 0%,#7dd3fc 45%,#a855f7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.25}
+#wb-page-roadmap .rm-hero p{color:var(--rm-dim);font-size:.9rem;margin-top:10px;line-height:1.7}
+#wb-page-roadmap .rm-hero .rm-hint{color:#93c5fd;font-size:.78rem;margin-top:6px}
+#wb-page-roadmap /* 进度总览 */
+  .rm-progress-panel{background:var(--rm-panel);border:1px solid var(--rm-line);border-radius:12px;padding:18px 22px;margin:10px 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;box-shadow:0 6px 26px rgba(0,229,255,.08)}
+#wb-page-roadmap .rm-progress-main{flex:1;min-width:260px}
+#wb-page-roadmap .rm-progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#wb-page-roadmap .rm-progress-top b{font-size:1rem;color:#fff}
+#wb-page-roadmap .rm-progress-top span{font-family:var(--rm-mono);font-size:.9rem;color:var(--rm-emerald)}
+#wb-page-roadmap .rm-track{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+#wb-page-roadmap .rm-track-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rm-cyan),var(--rm-purple));transition:width .5s ease;box-shadow:0 0 12px rgba(0,240,255,.5)}
+#wb-page-roadmap .rm-stat{display:flex;gap:22px;flex-wrap:wrap}
+#wb-page-roadmap .rm-stat div{text-align:center}
+#wb-page-roadmap .rm-stat .n{font-family:var(--rm-mono);font-size:1.5rem;font-weight:800;color:#fff;display:block}
+#wb-page-roadmap .rm-stat .l{font-size:.7rem;color:var(--rm-dim)}
+#wb-page-roadmap .rm-reset{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.5);color:#fecdd3;padding:8px 13px;border-radius:6px;font-size:.76rem;font-weight:600;cursor:pointer;transition:.2s}
+#wb-page-roadmap .rm-reset:hover{background:rgba(244,63,94,.32)}
+#wb-page-roadmap /* 路线筛选 */
+  .rm-pathbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+#wb-page-roadmap .rm-pathbar>span{font-size:.78rem;color:var(--rm-dim)}
+#wb-page-roadmap .rm-path-btn{background:rgba(12,32,66,.7);border:1px solid var(--rm-line);color:var(--rm-dim);padding:7px 14px;border-radius:99px;font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s}
+#wb-page-roadmap .rm-path-btn:hover{color:#fff;border-color:var(--rm-cyan)}
+#wb-page-roadmap .rm-path-btn.active{background:rgba(0,240,255,.18);border-color:var(--rm-cyan);color:var(--rm-cyan);box-shadow:0 0 12px rgba(0,240,255,.2)}
+#wb-page-roadmap /* 时间线技能树 */
+  .rm-timeline{position:relative;padding-left:56px}
+#wb-page-roadmap .rm-timeline::before{content:"";position:absolute;left:25px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--rm-cyan),var(--rm-blue),var(--rm-purple),var(--rm-emerald));opacity:.45}
+#wb-page-roadmap .rm-node{position:relative;margin-bottom:22px;opacity:1;transition:opacity .3s}
+#wb-page-roadmap .rm-node.rm-fade{opacity:.28}
+#wb-page-roadmap .rm-node::before{content:"";position:absolute;left:-39px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--rm-bg);border:3px solid var(--node-color,var(--rm-cyan));box-shadow:0 0 12px var(--node-color,var(--rm-cyan));z-index:2;transition:.3s}
+#wb-page-roadmap .rm-node.done::before{background:var(--node-color,var(--rm-emerald));box-shadow:0 0 18px var(--node-color,var(--rm-emerald))}
+#wb-page-roadmap .rm-card{background:var(--rm-panel);border:1px solid var(--rm-line);border-radius:12px;overflow:hidden;transition:.25s;backdrop-filter:blur(6px)}
+#wb-page-roadmap .rm-card:hover{border-color:var(--node-color,var(--rm-cyan));box-shadow:0 8px 30px rgba(0,0,0,.35);transform:translateY(-2px)}
+#wb-page-roadmap .rm-card-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;background:linear-gradient(90deg,rgba(255,255,255,.02),transparent)}
+#wb-page-roadmap .rm-lv{font-family:var(--rm-mono);font-size:.78rem;font-weight:800;color:var(--node-color,var(--rm-cyan));background:rgba(255,255,255,.05);border:1px solid var(--node-color,var(--rm-cyan));border-radius:6px;padding:5px 9px;white-space:nowrap}
+#wb-page-roadmap .rm-icon{font-size:1.6rem;line-height:1}
+#wb-page-roadmap .rm-title-grp{flex:1;min-width:0}
+#wb-page-roadmap .rm-title{font-size:1.02rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wb-page-roadmap .rm-diff{font-size:.66rem;font-weight:600;color:var(--rm-amber);border:1px solid rgba(245,158,11,.4);border-radius:4px;padding:1px 6px}
+#wb-page-roadmap .rm-time{font-size:.72rem;color:var(--rm-dim);font-family:var(--rm-mono);margin-top:3px}
+#wb-page-roadmap .rm-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--rm-line);background:rgba(255,255,255,.04);color:transparent;font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:.2s}
+#wb-page-roadmap .rm-node.done .rm-check{background:var(--rm-emerald);border-color:var(--rm-emerald);color:#04231a}
+#wb-page-roadmap .rm-chevron{color:var(--rm-dim);font-size:.8rem;transition:.25s}
+#wb-page-roadmap .rm-card.open .rm-chevron{transform:rotate(90deg)}
+#wb-page-roadmap .rm-body{display:none;padding:0 20px 18px;border-top:1px solid rgba(56,139,253,.14)}
+#wb-page-roadmap .rm-card.open .rm-body{display:block}
+#wb-page-roadmap .rm-section-t{font-size:.74rem;font-weight:700;color:var(--node-color,var(--rm-cyan));letter-spacing:1px;margin:15px 0 8px;text-transform:uppercase}
+#wb-page-roadmap .rm-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}
+#wb-page-roadmap .rm-goal{font-size:.8rem;color:#cbd5e1;background:rgba(11,28,58,.6);border:1px solid rgba(56,139,253,.14);border-radius:6px;padding:8px 10px;line-height:1.5}
+#wb-page-roadmap .rm-goal::before{content:"› ";color:var(--rm-cyan);font-weight:700}
+#wb-page-roadmap .rm-resources{display:flex;flex-wrap:wrap;gap:8px}
+#wb-page-roadmap .rm-res{font-size:.76rem;color:#fff;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.3);border-radius:6px;padding:7px 11px;cursor:pointer;transition:.2s}
+#wb-page-roadmap .rm-res:hover{background:rgba(0,240,255,.22);transform:translateY(-1px)}
+#wb-page-roadmap .rm-res.p2{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.4)}
+#wb-page-roadmap .rm-res.p2:hover{background:rgba(168,85,247,.25)}
+#wb-page-roadmap .rm-tasks{list-style:none;display:flex;flex-direction:column;gap:6px}
+#wb-page-roadmap .rm-tasks li{font-size:.8rem;color:#dbeafe;line-height:1.5;padding-left:26px;position:relative}
+#wb-page-roadmap .rm-tasks li::before{content:"☐";position:absolute;left:0;color:var(--rm-emerald);font-family:var(--rm-mono)}
+#wb-page-roadmap .rm-reward{margin-top:14px;font-size:.78rem;color:#fde68a;background:rgba(245,158,11,.08);border:1px dashed rgba(245,158,11,.4);border-radius:6px;padding:8px 11px}
+#wb-page-roadmap /* 成就徽章 */
+  .rm-badges{background:var(--rm-panel);border:1px solid var(--rm-line);border-radius:12px;padding:20px;margin-top:30px}
+#wb-page-roadmap .rm-badges h2{font-size:1.05rem;color:var(--rm-cyan);margin-bottom:4px}
+#wb-page-roadmap .rm-badges .sub{font-size:.76rem;color:var(--rm-dim);margin-bottom:16px}
+#wb-page-roadmap .rm-badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#wb-page-roadmap .rm-badge{text-align:center;background:rgba(11,28,58,.55);border:1px solid var(--rm-line);border-radius:9px;padding:14px 8px;filter:grayscale(1);opacity:.4;transition:.3s}
+#wb-page-roadmap .rm-badge.on{filter:none;opacity:1;border-color:var(--rm-amber);box-shadow:0 0 16px rgba(245,158,11,.18)}
+#wb-page-roadmap .rm-badge .ic{font-size:1.8rem;display:block;margin-bottom:6px}
+#wb-page-roadmap .rm-badge .nm{font-size:.76rem;font-weight:700;color:#fff}
+#wb-page-roadmap .rm-badge .ds{font-size:.66rem;color:var(--rm-dim);margin-top:3px;line-height:1.4}
+#wb-page-roadmap /* 底部提示 */
+  .rm-foot{text-align:center;margin-top:34px;font-size:.76rem;color:var(--rm-dim);line-height:1.8}
+#wb-page-roadmap .rm-foot b{color:#93c5fd}
+@media(max-width:720px){#wb-page-roadmap .rm-hero h1{font-size:1.5rem}
+#wb-page-roadmap .rm-timeline{padding-left:40px}
+#wb-page-roadmap .rm-timeline::before{left:14px}
+#wb-page-roadmap .rm-node::before{left:-28px;width:14px;height:14px}
+#wb-page-roadmap .rm-card-head{gap:9px;padding:13px 14px}
+#wb-page-roadmap .rm-stat{gap:14px}
 
-    /* ===== 合并版：双页导航 ===== */
+  }
+
+
+
+    /* ===== 合并版：三页导航 ===== */
     .wb-page-switch{display:flex;background:rgba(0,240,255,.08);border:1px solid var(--border-glow);border-radius:6px;padding:3px;gap:4px}
-    .wb-pg{background:transparent;border:1px solid transparent;color:var(--text-dim);font-size:.78rem;padding:5px 11px;border-radius:4px;cursor:pointer;font-weight:600;white-space:nowrap;transition:all .2s}
+    .wb-pg{background:transparent;border:1px solid transparent;color:var(--text-dim);font-size:.76rem;padding:5px 10px;border-radius:4px;cursor:pointer;font-weight:600;white-space:nowrap;transition:all .2s}
     .wb-pg:hover{color:#fff}
     .wb-pg.active{background:rgba(0,240,255,.2);color:var(--cyan);border-color:rgba(0,240,255,.5);box-shadow:0 0 10px rgba(0,240,255,.25)}
     .wb-kpi-entry{box-shadow:0 0 18px rgba(253,224,71,.12)}
+    .wb-kpi-road{box-shadow:0 0 18px rgba(168,85,247,.16)}
     .wb-backbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px;background:rgba(6,20,44,.96);border-bottom:1px solid rgba(0,240,255,.3)}
     .wb-backbar button{background:rgba(0,240,255,.16);border:1px solid var(--cyan);color:#fff;padding:7px 14px;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer}
     .wb-backbar button:hover{background:rgba(0,240,255,.3)}
     .wb-backbar span{font-size:.76rem;color:var(--text-dim)}
-    @media (max-width:900px){
+    @media (max-width:1100px){
       .header-controls{flex-wrap:wrap;justify-content:flex-end}
-      .kpi-strip{grid-template-columns:repeat(2,1fr)}
+      .kpi-strip{grid-template-columns:repeat(3,1fr)}
     }
-    @media (max-width:640px){
-      .kpi-strip{grid-template-columns:1fr}
-      .wb-page-switch{width:100%}
+    @media (max-width:760px){
+      .kpi-strip{grid-template-columns:repeat(2,1fr)}
+      .wb-page-switch{width:100%;flex-wrap:wrap}
       .wb-pg{flex:1}
     }
+    @media (max-width:480px){ .kpi-strip{grid-template-columns:1fr} }
     /* 第2页顶部微调：为 sticky 导航留出空间 */
     /* 覆蓋主页通用 header 样式（sticky/固定高度）对第2页 hero 的误伤 */
     #wb-page-models header.hero{
@@ -535,6 +646,7 @@
       <div class="wb-page-switch" id="wb-switch">
         <button class="wb-pg active" data-pg="home" onclick="wbShowPage('home')">🏠 主頁 · 全棧中樞</button>
         <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 第2頁 · 100大模型</button>
+        <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 第3頁 · 學習路線圖</button>
       </div>
       <div class="scan-modes" id="scan-modes">
         <button class="mode-btn active" data-mode="all">📡 全域掃描</button>
@@ -570,6 +682,10 @@
     <div class="kpi-card wb-kpi-entry" style="--accent: #fde047;" onclick="wbShowPage('models')">
       <div class="kpi-top"><span>TABLE 6 · 100 大模型戰力圖鑑</span><span class="kpi-link">第2頁 ↗</span></div>
       <div class="kpi-main"><div class="kpi-num">100<span>個模型</span></div><div class="kpi-sub">8 大能力 · 性價比 · 組隊對比</div></div>
+    </div>
+    <div class="kpi-card wb-kpi-road" style="--accent: #a855f7;" onclick="wbShowPage('roadmap')">
+      <div class="kpi-top"><span>TABLE 7 · 學習路線圖</span><span class="kpi-link">第3頁 ↗</span></div>
+      <div class="kpi-main"><div class="kpi-num">8<span>級技能樹</span></div><div class="kpi-sub">新手 → 達人 · 進度追蹤</div></div>
     </div>
   </section>
 
@@ -1103,9 +1219,13 @@
 <div id="wb-page-models" style="display:none">
 
 <div class="wb-backbar">
-  <button onclick="wbShowPage('home')">← 返回主頁 · 全棧技術中樞</button>
-  <span>第 2 頁 / 共 2 頁　·　100 大模型戰力圖鑑　·　8 項能力評分　·　數據快照 2026-12-06</span>
-  <button onclick="wbShowPage('home')" style="background:rgba(0,240,255,.1);border-color:rgba(0,240,255,.4)">🏠 主頁</button>
+  <button onclick="wbShowPage('home')">← 返回主頁</button>
+  <span>第 2 頁 / 共 3 頁　·　100 大模型戰力圖鑑　·　8 項能力評分　·　數據快照 2026-12-06</span>
+  <div class="wb-page-switch" style="flex-shrink:0">
+  <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
+  <button class="wb-pg active" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
+  <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+</div>
 </div>
 
 <header class="hero">
@@ -1263,6 +1383,67 @@
 <div hidden data-sp-bindable="database" data-sp-database-id="db:models" id="dbBinding"></div></footer>
 
 
+</div>
+<div id="wb-page-roadmap" style="display:none">
+
+<div class="wb-backbar">
+  <button onclick="wbShowPage('home')">← 返回主頁</button>
+  <span>第 3 頁 / 共 3 頁　·　AI 工程全棧學習路線圖　·　8 級技能樹　·　進度自動保存</span>
+  <div class="wb-page-switch" style="flex-shrink:0">
+    <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
+    <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
+    <button class="wb-pg active" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+  </div>
+</div>
+<div class="bg-roadmap">
+
+<div class="rm-wrap">
+
+  <header class="rm-hero">
+    <span class="rm-eyebrow">SKILL TREE · 8 LEVELS</span>
+    <h1>🚀 AI 工程全棧學習路線圖</h1>
+    <p>由「唔識 call API」到「獨立砌一個 AI 產品」——每級都對應返本頁其他資源，邊學邊用，打怪升級。</p>
+    <p class="rm-hint">點擊卡片展開內容 · 撳右邊圓圈標記通關 · 進度自動保存到瀏覽器</p>
+  </header>
+
+  <div class="rm-progress-panel">
+    <div class="rm-progress-main">
+      <div class="rm-progress-top"><b>你的升級進度</b><span id="rm-prog-text">0 / 8 級 · 0%</span></div>
+      <div class="rm-track"><div class="rm-track-fill" id="rm-prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="rm-stat">
+      <div><span class="n" id="rm-stat-done">0</span><span class="l">已通關</span></div>
+      <div><span class="n">8</span><span class="l">總關卡</span></div>
+      <div><span class="n">~32h</span><span class="l">預計總時數</span></div>
+    </div>
+    <button class="rm-reset" onclick="rmReset()">↺ 重置進度</button>
+  </div>
+
+  <div class="rm-pathbar">
+    <span>專注路線篩選：</span>
+    <button class="rm-path-btn active" data-path="all" onclick="rmFilterPath('all',this)">🌐 全部關卡</button>
+    <button class="rm-path-btn" data-path="mvp" onclick="rmFilterPath('mvp',this)">🚀 極速 MVP 開発者</button>
+    <button class="rm-path-btn" data-path="privacy" onclick="rmFilterPath('privacy',this)">🔒 私隱守護者</button>
+    <button class="rm-path-btn" data-path="agent" onclick="rmFilterPath('agent',this)">🤖 自動化工程師</button>
+  </div>
+
+  <div class="rm-timeline" id="rm-timeline"></div>
+
+  <div class="rm-badges">
+    <h2>🏅 成就徽章牆</h2>
+    <div class="sub">達成條件後自動點亮，記錄你解鎖嘅能力。</div>
+    <div class="rm-badge-grid" id="rm-badge-grid"></div>
+  </div>
+
+  <div class="rm-foot">
+    本路線圖串連 <b>主頁（全棧技術中樞 TABLE 1–5）</b> 同 <b>第 2 頁（100 大模型戰力圖鑑）</b> · 點擊關卡內嘅資源連結即可跳轉<br />
+    這是「初步版」，可按你嘅實際進度同目標再調整關卡內容、次序同難度。
+  </div>
+
+</div>
+
+
+</div>
 </div>
 <script>
 
@@ -1576,14 +1757,180 @@ document.getElementById('sources').innerHTML=DATA.meta.sources.map(s=>`<a href="
 })();
 
 
-/* ===== 合并版：页面切换 ===== */
+/* 學習路線圖數據 */
+var RM_LEVELS = [
+  {
+    id:'lv0', lv:'LV.0', icon:'🧭', title:'新手村 · 認知起步', diff:'入門', time:'2–3 小時', color:'#00f0ff', paths:['mvp','privacy','agent'],
+    goals:['理解 AI 模型、API、Agent 三者嘅關係','認清「雲端 vs 本地」嘅本質取捨','學會睇模型評測分數，唔好只睇宣傳'],
+    res:[{t:'第2頁 · 100大模型戰力圖鑑（睇總榜）',p:'models',c:'p2'},{t:'主頁 · TABLE 1 部署與架構',p:'home',c:''}],
+    tasks:['睇完第 2 頁總榜，記低 3 個你聽過嘅模型名','用「組隊對比」揀 2 個模型，比較佢哋嘅強項','諗清楚你第一個項目想解決咩問題'],
+    reward:'解鎖成就：認清方向 · 懂得唔同模型有唔同強項'
+  },
+  {
+    id:'lv1', lv:'LV.1', icon:'⚡', title:'呼喚者 · API 與 Prompt', diff:'入門', time:'4–6 小時', color:'#3b82f6', paths:['mvp','agent'],
+    goals:['成功申請第一條 API Key 並呼叫模型','掌握結構化 Prompt：角色／任務／格式／限制','學會管理密鑰，唔好硬寫入程式'],
+    res:[{t:'主頁 · T1-01 純雲端 API',p:'home',c:''},{t:'主頁 · TABLE 5 防伏（.env 隔離）',p:'home',c:''},{t:'第2頁 · 性價比 Top（揀平價模型練習）',p:'models',c:'p2'}],
+    tasks:['用一個平價模型寫一個「翻譯＋摘要」小工具','同一個需求寫 3 版 Prompt，比較輸出質素','將 API Key 放入 .env，確認 .gitignore 有寫入'],
+    reward:'解鎖成就：第一聲呼喚 · 你已經可以驅動 AI'
+  },
+  {
+    id:'lv2', lv:'LV.2', icon:'⛓️', title:'指揮官 · Agent 工作流', diff:'中階', time:'6–8 小時', color:'#a855f7', paths:['mvp','privacy','agent'],
+    goals:['分辨 6 種 Agent 工作流模式嘅適用場景','識得將大任務拆成細步驟（流水線思維）','清楚「自主 Agent」同「固定流程」嘅取捨'],
+    res:[{t:'主頁 · TABLE 2 Agent 工作流（6 種模式）',p:'home',c:''},{t:'主頁 · 實戰路線連線（一鍵睇組合）',p:'home',c:''}],
+    tasks:['用「順序流水線」砌一條：搵資料 → 寫大綱 → 潤色','試吓用「路由分流」将簡單／複雜問題分畀唔同模型','為你嘅 Agent 設最大重試次數，防止無限燒錢'],
+    reward:'解鎖成就：指揮若定 · 你已經識得拆工同驗收'
+  },
+  {
+    id:'lv3', lv:'LV.3', icon:'🎨', title:'建築師 · 前端建置', diff:'中階', time:'5–7 小時', color:'#0ea5e9', paths:['mvp','privacy','agent'],
+    goals:['按項目類型揀啱框架（Vite / Next / Astro）','理解 SPA、SSR、SSG 嘅分別','做到 AI 寫出嚟嘅前端易 debug'],
+    res:[{t:'主頁 · TABLE 3 前端框架（5 大選擇）',p:'home',c:''},{t:'主頁 · T3-01 Vite（新手／MVP 首選）',p:'home',c:''}],
+    tasks:['用 Vite 起一個簡單頁面並放上網','對照 TABLE 3，讲出 Next.js 同 Astro 各自適合咩項目','親手改一處 AI 寫嘅 Code，確認自己睇得明'],
+    reward:'解鎖成就：親手起屋 · 你已有第一個可見嘅作品'
+  },
+  {
+    id:'lv4', lv:'LV.4', icon:'🗄️', title:'工程師 · 後端與數據', diff:'中階', time:'6–8 小時', color:'#10b981', paths:['mvp','privacy','agent'],
+    goals:['识得分 BaaS、SQL、向量庫各自嘅角色','為項目揀合適嘅資料庫同託管平台','理解 RAG 點解需要向量資料庫'],
+    res:[{t:'主頁 · TABLE 4 後端資料庫與部署（6 層）',p:'home',c:''},{t:'主頁 · T4-03 向量資料庫',p:'home',c:''}],
+    tasks:['用 Supabase 做一個會員登入＋資料儲存','將一份 PDF 變成向量，做出第一個 RAG 問答','設定每月 Spend Limit，防止意外帳單'],
+    reward:'解鎖成就：數據在工程 · 你嘅 App 已經有記憶'
+  },
+  {
+    id:'lv5', lv:'LV.5', icon:'🛡️', title:'守衛者 · 實戰防伏', diff:'中階', time:'3–4 小時', color:'#f43f5e', paths:['mvp','privacy','agent'],
+    goals:['建立 Git 版本控制習慣（Save／讀檔點）','識得界定「唔畀 AI 掂」嘅檔案','驗證唔好盲信 AI 講「搞掂晒」'],
+    res:[{t:'主頁 · TABLE 5 防伏鐵律（6 條底線）',p:'home',c:''},{t:'主頁 · 安全自檢列表（互動評分）',p:'home',c:''}],
+    tasks:['將主頁安全自檢全部勾選，拎到 100%','大改前開新 Branch，示範一次「讀檔回滾」','親手跑一次空輸入／無權限／斷網測試'],
+    reward:'解鎖成就：防守滿載 · 你唔會再被 AI 改爛嘢'
+  },
+  {
+    id:'lv6', lv:'LV.6', icon:'🧩', title:'整合者 · 實戰路線', diff:'進階', time:'1–2 日', color:'#f59e0b', paths:['mvp','privacy','agent'],
+    goals:['將前面所有技能串成一個完整產品','按目標揀選適合嘅實戰路線','懂得用模型選型數據控制成本同效果'],
+    res:[{t:'主頁 · 3 條實戰路線（MVP／私隱／自動化）',p:'home',c:''},{t:'第2頁 · 5 個場景首選模型',p:'models',c:'p2'}],
+    tasks:['揀一條路線，動手完成一個可展示嘅端到端作品','用第 2 頁數據解釋你點解揀呢個模型','搵一位朋友實測，記錄 3 個改善點'],
+    reward:'解鎖成就：整合大師 · 你已獨立完成一個 AI 產品'
+  },
+  {
+    id:'lv7', lv:'LV.7', icon:'♾️', title:'達人 · 持續進化', diff:'進階', time:'持續', color:'#10b981', paths:['privacy','agent'],
+    goals:['跟進新模型同新框架（第 2 頁數據快照會過時）','探索 RAG 優化、微調、評測等高階題目','建立自己嘅 Prompt／Workflow 模板庫'],
+    res:[{t:'第2頁 · 方法論與數據來源（學識點樣_evaluate）',p:'models',c:'p2'},{t:'第2頁 · 各能力 Top10（定期對照新模型）',p:'models',c:'p2'}],
+    tasks:['每季對照一次新模型榜單，更新你嘅選型','將你嘅最佳 Prompt 整理成可重用模板','加入社群／寫技術筆記，回饋所學'],
+    reward:'解鎖成就：終身進化 · 你已經係團隊入面嘅 AI 導師'
+  }
+];
+
+var RM_BADGES = [
+  {id:'b1',ic:'🧭',nm:'認清方向',ds:'完成 LV.0',need:'lv0'},
+  {id:'b2',ic:'⚡',nm:'第一聲呼喚',ds:'完成 LV.1',need:'lv1'},
+  {id:'b3',ic:'⛓️',nm:'指揮若定',ds:'完成 LV.2',need:'lv2'},
+  {id:'b4',ic:'🎨',nm:'親手起屋',ds:'完成 LV.3',need:'lv3'},
+  {id:'b5',ic:'🗄️',nm:'數據在工程',ds:'完成 LV.4',need:'lv4'},
+  {id:'b6',ic:'🛡️',nm:'防守滿載',ds:'完成 LV.5',need:'lv5'},
+  {id:'b7',ic:'🧩',nm:'整合大師',ds:'完成 LV.6',need:'lv6'},
+  {id:'b8',ic:'♾️',nm:'終身進化',ds:'完成全部 8 級',need:'all'}
+];
+
+var RM_KEY='wb_roadmap_progress_v1';
+var rmDone = {};
+try{ rmDone = JSON.parse(localStorage.getItem(RM_KEY)||'{}'); }catch(e){ rmDone={}; }
+
+function rmSave(){ try{localStorage.setItem(RM_KEY,JSON.stringify(rmDone));}catch(e){} }
+
+function rmGo(page){
+  if(typeof wbShowPage==='function'){ wbShowPage(page); }
+}
+
+function rmRender(){
+  var tl=document.getElementById('rm-timeline');
+  if(!tl) return;
+  tl.innerHTML='';
+  RM_LEVELS.forEach(function(lv){
+    var node=document.createElement('div');
+    node.className='rm-node'+(rmDone[lv.id]?' done':'');
+    node.id='node-'+lv.id;
+    node.setAttribute('data-paths',lv.paths.join(','));
+    node.style.setProperty('--node-color',lv.color);
+    var goals=lv.goals.map(function(g){return '<div class="rm-goal">'+g+'</div>';}).join('');
+    var res=lv.res.map(function(r){return '<button class="rm-res '+r.c+'" onclick="rmGo(\''+r.p+'\')">↗ '+r.t+'</button>';}).join('');
+    var tasks=lv.tasks.map(function(t){return '<li>'+t+'</li>';}).join('');
+    node.innerHTML=
+      '<div class="rm-card" id="card-'+lv.id+'">'+
+        '<div class="rm-card-head" onclick="rmToggle(\''+lv.id+'\')">'+
+          '<span class="rm-lv">'+lv.lv+'</span>'+
+          '<span class="rm-icon">'+lv.icon+'</span>'+
+          '<div class="rm-title-grp">'+
+            '<div class="rm-title">'+lv.title+' <span class="rm-diff">'+lv.diff+'</span></div>'+
+            '<div class="rm-time">預計 '+lv.time+'</div>'+
+          '</div>'+
+          '<span class="rm-chevron">▶</span>'+
+          '<div class="rm-check" title="標記通關" onclick="event.stopPropagation();rmToggleDone(\''+lv.id+'\')">✓</div>'+
+        '</div>'+
+        '<div class="rm-body">'+
+          '<div class="rm-section-t">學習目標</div><div class="rm-goals">'+goals+'</div>'+
+          '<div class="rm-section-t">對應資源（點擊跳轉）</div><div class="rm-resources">'+res+'</div>'+
+          '<div class="rm-section-t">通關任務</div><ul class="rm-tasks">'+tasks+'</ul>'+
+          '<div class="rm-reward">🎁 '+lv.reward+'</div>'+
+        '</div>'+
+      '</div>';
+    tl.appendChild(node);
+  });
+  rmRenderBadges();
+  rmUpdateProgress();
+}
+
+function rmToggle(id){ var c=document.getElementById('card-'+id); if(c) c.classList.toggle('open'); }
+
+function rmToggleDone(id){
+  if(rmDone[id]) delete rmDone[id]; else rmDone[id]=true;
+  rmSave();
+  var node=document.getElementById('node-'+id);
+  if(node){ if(rmDone[id]) node.classList.add('done'); else node.classList.remove('done'); }
+  rmRenderBadges();
+  rmUpdateProgress();
+}
+
+function rmRenderBadges(){
+  var g=document.getElementById('rm-badge-grid');
+  if(!g) return;
+  var allDone=RM_LEVELS.every(function(l){return rmDone[l.id];});
+  g.innerHTML=RM_BADGES.map(function(b){
+    var on=(b.need==='all')?allDone:!!rmDone[b.need];
+    return '<div class="rm-badge'+(on?' on':'')+'"><span class="ic">'+b.ic+'</span><div class="nm">'+b.nm+'</div><div class="ds">'+b.ds+'</div></div>';
+  }).join('');
+}
+
+function rmUpdateProgress(){
+  var done=RM_LEVELS.filter(function(l){return rmDone[l.id];}).length;
+  var pct=Math.round(done/RM_LEVELS.length*100);
+  var t=document.getElementById('rm-prog-text'); if(t)t.textContent=done+' / '+RM_LEVELS.length+' 級 · '+pct+'%';
+  var f=document.getElementById('rm-prog-fill'); if(f)f.style.width=pct+'%';
+  var d=document.getElementById('rm-stat-done'); if(d)d.textContent=done;
+}
+
+function rmReset(){ rmDone={}; rmSave(); rmRender(); }
+
+function rmFilterPath(path,btn){
+  document.querySelectorAll('.rm-path-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.rm-node').forEach(function(n){
+    var paths=(n.getAttribute('data-paths')||'').split(',');
+    if(path==='all'||paths.indexOf(path)>=0) n.classList.remove('rm-fade');
+    else n.classList.add('rm-fade');
+  });
+}
+
+rmRender();
+
+
+/* ===== 合并版：三页切换 ===== */
 function wbShowPage(which){
-  var h=document.getElementById('wb-page-home');
-  var m=document.getElementById('wb-page-models');
-  if(!h||!m)return;
+  var ids=['home','models','roadmap'];
+  if(ids.indexOf(which)<0) which='home';
   if(typeof closeTablesModal==='function'){try{closeTablesModal();}catch(e){}}
-  h.style.display = (which==='home') ? 'flex' : 'none';
-  m.style.display = (which==='models') ? 'block' : 'none';
+  ids.forEach(function(k){
+    var el=document.getElementById('wb-page-'+k);
+    if(!el) return;
+    if(k===which) el.style.display = (k==='home'?'flex':'block');
+    else el.style.display='none';
+  });
   document.querySelectorAll('.wb-pg').forEach(function(b){
     if(b.dataset.pg===which) b.classList.add('active'); else b.classList.remove('active');
   });
