@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI 工程全棧技術中樞 × 100 大模型圖鑑 × 學習路線圖</title>
+<title>AI 工程全棧技術中樞 × 100 大模型圖鑑 × 學習路線圖 × 電玩區</title>
 <style>
 
     :root {
@@ -100,7 +100,7 @@
     }
 
     .kpi-strip {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 14px 20px 6px;
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; padding: 14px 20px 6px;
     }
 
     .kpi-card {
@@ -597,6 +597,175 @@
   }
 
 
+#wb-page-games{
+  --gz-bg:#030914; --gz-panel:rgba(8,22,46,.86); --gz-card:rgba(12,32,66,.72);
+  --gz-line:rgba(56,139,253,.24); --gz-glow:rgba(0,229,255,.35);
+  --gz-cyan:#00f0ff; --gz-blue:#3b82f6; --gz-emerald:#10b981;
+  --gz-amber:#f59e0b; --gz-rose:#f43f5e; --gz-purple:#a855f7; --gz-yellow:#fde047;
+  --gz-text:#e2f1ff; --gz-dim:#7da2c8;
+  --gz-mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+}
+#wb-page-games .bg-games{
+  background-color:var(--gz-bg);
+  background-image:radial-gradient(circle at 50% 25%,rgba(168,85,247,.14) 0%,transparent 60%),linear-gradient(rgba(0,240,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.03) 1px,transparent 1px);
+  background-size:100% 100%,36px 36px,36px 36px;
+  color:var(--gz-text);font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;
+}
+#wb-page-games .gz-wrap{max-width:1280px;margin:0 auto;padding:0 20px 56px}
+#wb-page-games header.gz-hero{position:static;height:auto;z-index:auto;display:block;padding:42px 0 24px;border:0;box-shadow:none;background:linear-gradient(180deg,rgba(244,63,94,.10),transparent);text-align:center}
+#wb-page-games .gz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:2px;color:var(--gz-yellow);border:1px solid rgba(253,224,71,.4);border-radius:99px;padding:5px 14px;background:rgba(253,224,71,.06);margin-bottom:12px}
+#wb-page-games .gz-hero h1{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#fff,#7dd3fc 45%,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.25}
+#wb-page-games .gz-hero p{color:var(--gz-dim);font-size:.88rem;margin-top:9px;line-height:1.65}
+#wb-page-games .gz-tabs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:6px 0 24px}
+#wb-page-games .gz-tab{background:rgba(12,32,66,.7);border:1px solid var(--gz-line);color:var(--gz-dim);padding:10px 18px;border-radius:9px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.2s}
+#wb-page-games .gz-tab:hover{color:#fff;border-color:var(--gz-cyan)}
+#wb-page-games .gz-tab.active{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(168,85,247,.2));border-color:var(--gz-cyan);color:#fff;box-shadow:0 0 14px rgba(0,240,255,.2)}
+#wb-page-games .gz-panel{display:none}
+#wb-page-games .gz-panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#wb-page-games .gz-box{background:var(--gz-panel);border:1px solid var(--gz-line);border-radius:12px;padding:16px;backdrop-filter:blur(6px)}
+#wb-page-games .gz-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#wb-page-games .gz-h h2{font-size:1.05rem;color:#fff}
+#wb-page-games .gz-h .sub{font-size:.75rem;color:var(--gz-dim)}
+#wb-page-games .gz-pill{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,240,255,.12);border:1px solid rgba(0,240,255,.35);color:var(--gz-cyan)}
+#wb-page-games .gz-btn{background:linear-gradient(90deg,rgba(0,240,255,.18),rgba(59,130,246,.25));border:1px solid var(--gz-cyan);color:#fff;padding:8px 15px;border-radius:7px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s}
+#wb-page-games .gz-btn:hover{background:rgba(0,240,255,.3);transform:translateY(-1px)}
+#wb-page-games .gz-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#wb-page-games .gz-btn.rose{background:rgba(244,63,94,.18);border-color:var(--gz-rose)}
+#wb-page-games .gz-btn.amber{background:rgba(245,158,11,.18);border-color:var(--gz-amber)}
+#wb-page-games /* ===== A 模型擂台 ===== */
+.ar-layout{display:grid;grid-template-columns:280px 1fr 250px;gap:14px}
+@media(max-width:1080px){#wb-page-games .ar-layout{grid-template-columns:1fr}}
+#wb-page-games .ar-search{width:100%;background:rgba(4,12,28,.9);border:1px solid var(--gz-line);border-radius:7px;padding:8px 11px;color:#fff;font-size:.8rem;margin-bottom:9px;outline:none}
+#wb-page-games .ar-search:focus{border-color:var(--gz-cyan)}
+#wb-page-games .ar-pool{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:4px}
+#wb-page-games .ar-pool::-webkit-scrollbar{width:6px}
+#wb-page-games .ar-pool::-webkit-scrollbar-thumb{background:rgba(0,240,255,.25);border-radius:9px}
+#wb-page-games .ar-item{display:flex;justify-content:space-between;align-items:center;gap:6px;background:rgba(11,28,58,.6);border:1px solid rgba(56,139,253,.16);border-radius:6px;padding:7px 9px;cursor:pointer;transition:.15s;font-size:.76rem}
+#wb-page-games .ar-item:hover{border-color:var(--gz-cyan);background:rgba(16,46,92,.9)}
+#wb-page-games .ar-item.picked{opacity:.45;cursor:not-allowed;border-color:rgba(16,185,129,.4)}
+#wb-page-games .ar-item .nm{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#wb-page-games .ar-item .sc{font-family:var(--gz-mono);color:var(--gz-cyan);font-size:.72rem;flex-shrink:0}
+#wb-page-games .ar-team{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#wb-page-games .ar-slot{display:flex;align-items:center;gap:8px;background:rgba(6,18,40,.8);border:1px dashed var(--gz-line);border-radius:7px;padding:7px 9px;font-size:.76rem;min-height:40px}
+#wb-page-games .ar-slot.filled{border-style:solid;border-color:rgba(0,240,255,.4)}
+#wb-page-games .ar-slot .ix{font-family:var(--gz-mono);color:var(--gz-dim);font-size:.68rem;width:18px}
+#wb-page-games .ar-slot .who{flex:1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wb-page-games .ar-slot .rm{color:var(--gz-rose);cursor:pointer;font-size:.8rem}
+#wb-page-games .ar-boss-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#wb-page-games .ar-boss-btn{background:rgba(11,29,62,.8);border:1px solid var(--gz-line);border-radius:8px;padding:8px 11px;color:#fff;cursor:pointer;text-align:left;transition:.2s;flex:1;min-width:120px}
+#wb-page-games .ar-boss-btn:hover{border-color:var(--gz-yellow)}
+#wb-page-games .ar-boss-btn.active{border-color:var(--gz-yellow);background:rgba(66,56,14,.6);box-shadow:0 0 12px rgba(253,224,71,.2)}
+#wb-page-games .ar-boss-btn b{font-size:.8rem;display:block}
+#wb-page-games .ar-boss-btn small{font-size:.68rem;color:var(--gz-dim)}
+#wb-page-games .ar-arena{display:grid;grid-template-columns:1fr 46px 1fr;gap:10px;align-items:center;background:radial-gradient(circle at 50% 50%,rgba(0,140,255,.08),transparent 70%);border:1px solid var(--gz-glow);border-radius:11px;padding:16px 12px;min-height:230px}
+#wb-page-games .ar-side{display:flex;flex-direction:column;gap:9px}
+#wb-page-games .ar-fighter{background:rgba(12,32,66,.8);border:1px solid rgba(56,139,253,.3);border-radius:8px;padding:8px 10px;position:relative;overflow:hidden}
+#wb-page-games .ar-fighter.boss{border-color:rgba(244,63,94,.45);background:rgba(60,16,32,.5)}
+#wb-page-games .ar-fighter .fn{font-size:.78rem;font-weight:700;color:#fff;display:flex;justify-content:space-between;gap:5px}
+#wb-page-games .ar-fighter .fn small{font-family:var(--gz-mono);font-size:.68rem;color:var(--gz-dim)}
+#wb-page-games .ar-hpbar{height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin-top:6px}
+#wb-page-games .ar-hpfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#00f0ff);transition:width .45s ease}
+#wb-page-games .ar-fighter.boss .ar-hpfill{background:linear-gradient(90deg,#f43f5e,#f59e0b)}
+#wb-page-games .ar-fighter.dead{opacity:.35;filter:grayscale(1)}
+#wb-page-games .ar-vs{text-align:center;font-family:var(--gz-mono);font-weight:800;color:var(--gz-yellow);font-size:1.1rem;text-shadow:0 0 12px rgba(253,224,71,.6)}
+#wb-page-games .ar-dmg{position:absolute;right:8px;top:6px;font-family:var(--gz-mono);font-size:.9rem;font-weight:800;color:var(--gz-yellow);animation:floatUp 1s ease forwards;pointer-events:none}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
+#wb-page-games .ar-hit{animation:hitShake .3s ease}
+@keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#wb-page-games .ar-log{background:rgba(4,12,28,.9);border:1px solid var(--gz-line);border-radius:8px;padding:10px;height:330px;overflow:auto;font-family:var(--gz-mono);font-size:.7rem;line-height:1.65;color:#b6d4f0}
+#wb-page-games .ar-log::-webkit-scrollbar{width:6px}
+#wb-page-games .ar-log::-webkit-scrollbar-thumb{background:rgba(0,240,255,.25);border-radius:9px}
+#wb-page-games .ar-log .win{color:var(--gz-emerald);font-weight:700}
+#wb-page-games .ar-log .lose{color:var(--gz-rose);font-weight:700}
+#wb-page-games .ar-log .hl{color:var(--gz-yellow)}
+#wb-page-games .ar-result{margin-top:11px;padding:11px;border-radius:8px;text-align:center;font-weight:700;font-size:.9rem;display:none}
+#wb-page-games .ar-result.show{display:block}
+#wb-page-games .ar-result.win{background:rgba(16,185,129,.16);border:1px solid var(--gz-emerald);color:#6ee7b7}
+#wb-page-games .ar-result.lose{background:rgba(244,63,94,.16);border:1px solid var(--gz-rose);color:#fda4af}
+#wb-page-games .ar-ach{margin-top:12px;font-size:.72rem;color:var(--gz-dim)}
+#wb-page-games .ar-ach b{color:var(--gz-yellow)}
+#wb-page-games /* ===== B 架構拼圖 ===== */
+.pz-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){#wb-page-games .pz-layout{grid-template-columns:1fr}}
+#wb-page-games .pz-hud{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+#wb-page-games .pz-hud div{font-family:var(--gz-mono);font-size:.9rem;color:#fff}
+#wb-page-games .pz-hud span{color:var(--gz-cyan)}
+#wb-page-games .pz-cards{display:flex;flex-wrap:wrap;gap:8px;min-height:120px;align-content:flex-start}
+#wb-page-games .pz-card{background:linear-gradient(135deg,rgba(12,32,66,.9),rgba(16,46,92,.9));border:1px solid rgba(56,139,253,.35);border-radius:8px;padding:10px 12px;cursor:grab;user-select:none;transition:.18s;min-width:110px;text-align:center}
+#wb-page-games .pz-card:hover{border-color:var(--gz-cyan);transform:translateY(-2px)}
+#wb-page-games .pz-card.dragging{opacity:.4}
+#wb-page-games .pz-card.sel{border-color:var(--gz-yellow);box-shadow:0 0 12px rgba(253,224,71,.35)}
+#wb-page-games .pz-card .ic{font-size:1.2rem;display:block}
+#wb-page-games .pz-card .t{font-size:.76rem;font-weight:700;color:#fff;margin-top:3px}
+#wb-page-games .pz-slots{display:flex;flex-direction:column;gap:8px}
+#wb-page-games .pz-slot{background:rgba(6,18,40,.85);border:1px dashed var(--gz-line);border-radius:8px;padding:10px 12px;min-height:56px;display:flex;align-items:center;gap:10px;transition:.18s}
+#wb-page-games .pz-slot.over{border-color:var(--gz-cyan);background:rgba(0,240,255,.1)}
+#wb-page-games .pz-slot.ok{border-color:var(--gz-emerald);background:rgba(16,185,129,.12)}
+#wb-page-games .pz-slot.bad{border-color:var(--gz-rose);background:rgba(244,63,94,.12);animation:hitShake .3s ease}
+#wb-page-games .pz-slot .sc{font-family:var(--gz-mono);font-size:.68rem;color:var(--gz-cyan);width:26px;flex-shrink:0}
+#wb-page-games .pz-slot .desc{flex:1;font-size:.76rem;color:#cbd5e1;line-height:1.4}
+#wb-page-games .pz-slot .desc b{color:#fff;display:block;font-size:.79rem}
+#wb-page-games .pz-slot .filled-tag{font-size:.72rem;font-weight:700;color:var(--gz-emerald);white-space:nowrap}
+#wb-page-games .pz-msg{margin-top:10px;font-size:.8rem;min-height:22px;color:var(--gz-dim)}
+#wb-page-games .pz-msg.good{color:var(--gz-emerald)}
+#wb-page-games .pz-msg.bad{color:var(--gz-rose)}
+#wb-page-games .pz-finish{margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-weight:700;display:none}
+#wb-page-games .pz-finish.show{display:block;background:rgba(0,240,255,.12);border:1px solid var(--gz-cyan);color:#fff}
+#wb-page-games /* ===== C 創業模擬 ===== */
+.ty-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:640px){#wb-page-games .ty-stats{grid-template-columns:repeat(2,1fr)}}
+#wb-page-games .ty-stat{background:rgba(6,18,40,.85);border:1px solid var(--gz-line);border-radius:8px;padding:10px;text-align:center}
+#wb-page-games .ty-stat .n{font-family:var(--gz-mono);font-size:1.35rem;font-weight:800;color:#fff;display:block}
+#wb-page-games .ty-stat .l{font-size:.69rem;color:var(--gz-dim)}
+#wb-page-games .ty-project{background:linear-gradient(135deg,rgba(16,46,92,.7),rgba(6,18,40,.9));border:1px solid var(--gz-glow);border-radius:10px;padding:14px;margin-bottom:12px}
+#wb-page-games .ty-project h3{font-size:1rem;color:var(--gz-yellow);margin-bottom:5px}
+#wb-page-games .ty-project p{font-size:.8rem;color:#cbd5e1;line-height:1.5}
+#wb-page-games .ty-req{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#wb-page-games .ty-req span{font-size:.7rem;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);border-radius:5px;padding:3px 8px;color:#bae6fd}
+#wb-page-games .ty-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){#wb-page-games .ty-opts{grid-template-columns:1fr}}
+#wb-page-games .ty-group h4{font-size:.8rem;color:var(--gz-cyan);margin-bottom:8px}
+#wb-page-games .ty-opt{display:block;width:100%;text-align:left;background:rgba(11,28,58,.7);border:1px solid var(--gz-line);border-radius:7px;padding:9px 11px;color:#fff;cursor:pointer;transition:.2s;margin-bottom:7px}
+#wb-page-games .ty-opt:hover{border-color:var(--gz-cyan)}
+#wb-page-games .ty-opt.active{border-color:var(--gz-yellow);background:rgba(66,56,14,.55)}
+#wb-page-games .ty-opt b{font-size:.8rem;display:block}
+#wb-page-games .ty-opt small{font-size:.69rem;color:var(--gz-dim);display:block;margin-top:2px;line-height:1.4}
+#wb-page-games .ty-action{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#wb-page-games .ty-report{margin-top:12px;padding:12px;border-radius:8px;background:rgba(4,12,28,.9);border:1px solid var(--gz-line);font-size:.8rem;line-height:1.7;color:#cbd5e1;display:none}
+#wb-page-games .ty-report.show{display:block}
+#wb-page-games .ty-report .up{color:var(--gz-emerald);font-weight:700}
+#wb-page-games .ty-report .down{color:var(--gz-rose);font-weight:700}
+#wb-page-games .ty-event{margin-top:10px;padding:9px 12px;border-radius:7px;background:rgba(245,158,11,.1);border:1px dashed rgba(245,158,11,.45);color:#fde68a;font-size:.78rem;display:none}
+#wb-page-games .ty-event.show{display:block}
+#wb-page-games .ty-end{margin-top:14px;padding:16px;border-radius:10px;text-align:center;font-size:1rem;font-weight:800;display:none}
+#wb-page-games .ty-end.show{display:block}
+#wb-page-games .ty-end.win{background:rgba(16,185,129,.16);border:1px solid var(--gz-emerald);color:#6ee7b7}
+#wb-page-games .ty-end.lose{background:rgba(244,63,94,.16);border:1px solid var(--gz-rose);color:#fda4af}
+#wb-page-games /* ===== D 情境冒險 ===== */
+.ad-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#wb-page-games .ad-stat{flex:1;min-width:110px;background:rgba(6,18,40,.85);border:1px solid var(--gz-line);border-radius:8px;padding:9px 11px}
+#wb-page-games .ad-stat .l{font-size:.7rem;color:var(--gz-dim);display:flex;justify-content:space-between}
+#wb-page-games .ad-stat .track{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:5px}
+#wb-page-games .ad-stat .fill{height:100%;border-radius:99px;transition:width .4s ease}
+#wb-page-games .ad-scene{background:linear-gradient(135deg,rgba(16,46,92,.7),rgba(6,18,40,.92));border:1px solid var(--gz-glow);border-radius:11px;padding:20px;min-height:200px;margin-bottom:12px}
+#wb-page-games .ad-scene .tag{font-family:var(--gz-mono);font-size:.72rem;color:var(--gz-purple)}
+#wb-page-games .ad-scene h3{font-size:1.1rem;color:#fff;margin:8px 0 10px}
+#wb-page-games .ad-scene p{font-size:.85rem;color:#cbd5e1;line-height:1.75}
+#wb-page-games .ad-choices{display:flex;flex-direction:column;gap:9px}
+#wb-page-games .ad-choice{background:rgba(11,28,58,.8);border:1px solid var(--gz-line);border-radius:8px;padding:12px 14px;color:#fff;cursor:pointer;transition:.2s;text-align:left}
+#wb-page-games .ad-choice:hover{border-color:var(--gz-purple);background:rgba(40,20,70,.8);transform:translateX(3px)}
+#wb-page-games .ad-choice b{font-size:.83rem}
+#wb-page-games .ad-choice small{display:block;font-size:.72rem;color:var(--gz-dim);margin-top:3px}
+#wb-page-games .ad-narr{background:rgba(4,12,28,.9);border:1px solid var(--gz-line);border-radius:8px;padding:11px 14px;font-size:.8rem;color:#a7c7e7;line-height:1.7;min-height:48px;margin-bottom:10px}
+#wb-page-games .ad-end{padding:20px;border-radius:11px;text-align:center;display:none}
+#wb-page-games .ad-end.show{display:block;background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(0,240,255,.1));border:1px solid var(--gz-purple)}
+#wb-page-games .ad-end h2{font-size:1.4rem;color:#fff;margin-bottom:8px}
+#wb-page-games .ad-end p{font-size:.85rem;color:#cbd5e1;line-height:1.7}
+#wb-page-games .gz-foot{text-align:center;margin-top:28px;font-size:.75rem;color:var(--gz-dim);line-height:1.8}
+#wb-page-games .gz-foot b{color:#93c5fd}
+
+
 
     /* ===== 合并版：三页导航 ===== */
     .wb-page-switch{display:flex;background:rgba(0,240,255,.08);border:1px solid var(--border-glow);border-radius:6px;padding:3px;gap:4px}
@@ -644,9 +813,10 @@
     </div>
     <div class="header-controls">
       <div class="wb-page-switch" id="wb-switch">
-        <button class="wb-pg active" data-pg="home" onclick="wbShowPage('home')">🏠 主頁 · 全棧中樞</button>
-        <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 第2頁 · 100大模型</button>
-        <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 第3頁 · 學習路線圖</button>
+        <button class="wb-pg active" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
+        <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
+        <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+        <button class="wb-pg" data-pg="games" onclick="wbShowPage('games')">🎮 電玩區</button>
       </div>
       <div class="scan-modes" id="scan-modes">
         <button class="mode-btn active" data-mode="all">📡 全域掃描</button>
@@ -686,6 +856,10 @@
     <div class="kpi-card wb-kpi-road" style="--accent: #a855f7;" onclick="wbShowPage('roadmap')">
       <div class="kpi-top"><span>TABLE 7 · 學習路線圖</span><span class="kpi-link">第3頁 ↗</span></div>
       <div class="kpi-main"><div class="kpi-num">8<span>級技能樹</span></div><div class="kpi-sub">新手 → 達人 · 進度追蹤</div></div>
+    </div>
+    <div class="kpi-card wb-kpi-entry" style="--accent: #f472b6;" onclick="wbShowPage('games')">
+      <div class="kpi-top"><span>TABLE 8 · 電玩區</span><span class="kpi-link">第4頁 ↗</span></div>
+      <div class="kpi-main"><div class="kpi-num">4<span>款遊戲</span></div><div class="kpi-sub">擂台 · 拼圖 · 創業 · 冒險</div></div>
     </div>
   </section>
 
@@ -1220,12 +1394,13 @@
 
 <div class="wb-backbar">
   <button onclick="wbShowPage('home')">← 返回主頁</button>
-  <span>第 2 頁 / 共 3 頁　·　100 大模型戰力圖鑑　·　8 項能力評分　·　數據快照 2026-12-06</span>
+  <span>第 2 頁 / 共 4 頁　·　100 大模型戰力圖鑑　·　8 項能力評分　·　數據快照 2026-12-06</span>
   <div class="wb-page-switch" style="flex-shrink:0">
-  <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
-  <button class="wb-pg active" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
-  <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
-</div>
+    <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
+    <button class="wb-pg active" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
+    <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+    <button class="wb-pg" data-pg="games" onclick="wbShowPage('games')">🎮 電玩區</button>
+  </div>
 </div>
 
 <header class="hero">
@@ -1388,11 +1563,12 @@
 
 <div class="wb-backbar">
   <button onclick="wbShowPage('home')">← 返回主頁</button>
-  <span>第 3 頁 / 共 3 頁　·　AI 工程全棧學習路線圖　·　8 級技能樹　·　進度自動保存</span>
+  <span>第 3 頁 / 共 4 頁　·　AI 工程全棧學習路線圖　·　8 級技能樹　·　進度自動保存</span>
   <div class="wb-page-switch" style="flex-shrink:0">
     <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
     <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
     <button class="wb-pg active" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+    <button class="wb-pg" data-pg="games" onclick="wbShowPage('games')">🎮 電玩區</button>
   </div>
 </div>
 <div class="bg-roadmap">
@@ -1440,6 +1616,118 @@
     這是「初步版」，可按你嘅實際進度同目標再調整關卡內容、次序同難度。
   </div>
 
+</div>
+
+
+</div>
+</div>
+<div id="wb-page-games" style="display:none">
+
+<div class="wb-backbar">
+  <button onclick="wbShowPage('home')">← 返回主頁</button>
+  <span>第 4 頁 / 共 4 頁　·　電玩區　·　4 款互動遊戲　·　所學即所用</span>
+  <div class="wb-page-switch" style="flex-shrink:0">
+    <button class="wb-pg" data-pg="home" onclick="wbShowPage('home')">🏠 主頁</button>
+    <button class="wb-pg" data-pg="models" onclick="wbShowPage('models')">📊 大模型</button>
+    <button class="wb-pg" data-pg="roadmap" onclick="wbShowPage('roadmap')">🚀 學習路線</button>
+    <button class="wb-pg active" data-pg="games" onclick="wbShowPage('games')">🎮 電玩區</button>
+  </div>
+</div>
+<div class="bg-games">
+
+<div class="gz-wrap">
+  <header class="gz-hero">
+    <span class="gz-eyebrow">ARCADE · 4 GAMES</span>
+    <h1>🎮 電玩區 · 學以致用</h1>
+    <p>四款小遊戲，將前三頁嘅知識變成實戰直覺——揀模型、砌架構、計成本、做決策。全部即時玩，紀錄自動保存。</p>
+  </header>
+
+  <div class="gz-tabs" id="gz-tabs">
+    <button class="gz-tab active" data-game="arena" onclick="gzSwitch('arena',this)">⚔️ 模型擂台</button>
+    <button class="gz-tab" data-game="puzzle" onclick="gzSwitch('puzzle',this)">🧩 架構拼圖</button>
+    <button class="gz-tab" data-game="tycoon" onclick="gzSwitch('tycoon',this)">💰 創業模擬</button>
+    <button class="gz-tab" data-game="adventure" onclick="gzSwitch('adventure',this)">🗺️ 情境冒險</button>
+  </div>
+
+  <!-- A 模型擂台 -->
+  <div class="gz-panel active" id="gz-arena">
+    <div class="gz-box">
+      <div class="gz-h"><h2>⚔️ 模型擂台 · 組隊對戰</h2><span class="sub">揀最多 4 隻模型組隊，針對 Boss 弱點配隊。唔係最強就贏，要識配互補。</span></div>
+      <div class="ar-layout">
+        <div>
+          <input class="ar-search" id="arSearch" placeholder="🔍 搜尋模型名／廠商…" oninput="arRenderPool()" />
+          <div class="ar-pool" id="arPool"></div>
+          <div class="ar-team" id="arTeam"></div>
+          <button class="gz-btn" style="width:100%;margin-top:9px" id="arFight" onclick="arFight()">⚔️ 開戰！</button>
+        </div>
+        <div>
+          <div class="ar-boss-row" id="arBossRow"></div>
+          <div class="ar-arena" id="arArena"></div>
+          <div class="ar-result" id="arResult"></div>
+          <div class="ar-ach" id="arAch"></div>
+        </div>
+        <div>
+          <div class="gz-h" style="margin-bottom:7px"><h2 style="font-size:.9rem">📜 戰報</h2></div>
+          <div class="ar-log" id="arLog">等待開戰…<br />提示：先揀 Boss，再組隊，然後按「開戰」。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B 架構拼圖 -->
+  <div class="gz-panel" id="gz-puzzle">
+    <div class="gz-box">
+      <div class="gz-h"><h2>🧩 架構拼圖 · 拖曳配對</h2><span class="sub">把技術卡拖去正確場景（或點卡再點場景）。限時 90 秒，考你對 5 張表嘅理解。</span></div>
+      <div class="pz-hud"><div> ⏱ 剩餘 <span id="pzTime">90</span>s</div><div> ✅ 得分 <span id="pzScore">0</span></div><div> 📊 進度 <span id="pzProg">0/8</span></div></div>
+      <div class="pz-layout">
+        <div><div class="gz-h"><h2 style="font-size:.88rem">技術卡（拖我）</h2><span class="gz-pill">8 張</span></div><div class="pz-cards" id="pzCards"></div></div>
+        <div><div class="gz-h"><h2 style="font-size:.88rem">項目場景（放呢度）</h2></div><div class="pz-slots" id="pzSlots"></div></div>
+      </div>
+      <div class="pz-msg" id="pzMsg">拖曳或點擊技術卡開始配對。</div>
+      <div class="pz-finish" id="pzFinish"></div>
+      <button class="gz-btn" style="margin-top:10px" onclick="pzInit()">↺ 重新開始</button>
+    </div>
+  </div>
+
+  <!-- C 創業模擬 -->
+  <div class="gz-panel" id="gz-tycoon">
+    <div class="gz-box">
+      <div class="gz-h"><h2>💰 AI 創業模擬器</h2><span class="sub">12 個月內由 HK$100k 做到 HK$300k。每月接一個項目，配置模型＋架構，平衡成本、速度、品質。</span></div>
+      <div class="ty-stats">
+        <div class="ty-stat"><span class="n" id="tyCash">100</span><span class="l">💵 資金 (k)</span></div>
+        <div class="ty-stat"><span class="n" id="tyRep">50</span><span class="l">⭐ 聲譽</span></div>
+        <div class="ty-stat"><span class="n" id="tyMonth">1</span><span class="l">📅 月份 /12</span></div>
+        <div class="ty-stat"><span class="n" id="tyGoal">300</span><span class="l">🎯 目標 (k)</span></div>
+      </div>
+      <div class="ty-project" id="tyProject"></div>
+      <div class="ty-opts">
+        <div><h4>① 揀模型</h4><div id="tyModels"></div></div>
+        <div><h4>② 揀架構</h4><div id="tyArchs"></div></div>
+      </div>
+      <div class="ty-action"><button class="gz-btn" onclick="tyDeliver()">🚀 交付項目</button><button class="gz-btn rose" onclick="tyInit()">↺ 重新開始</button></div>
+      <div class="ty-event" id="tyEvent"></div>
+      <div class="ty-report" id="tyReport"></div>
+      <div class="ty-end" id="tyEnd"></div>
+    </div>
+  </div>
+
+  <!-- D 情境冒險 -->
+  <div class="gz-panel" id="gz-adventure">
+    <div class="gz-box">
+      <div class="gz-h"><h2>🗺️ 情境冒險 · 決策分支</h2><span class="sub">你是剛入職嘅 AI 工程師。每個決定都影響資金、聲譽、安全同進度——行錯可能炒車，亦可能升職。</span></div>
+      <div class="ad-stats" id="adStats"></div>
+      <div class="ad-narr" id="adNarr">故事開始。</div>
+      <div class="ad-scene" id="adScene"></div>
+      <div class="ad-choices" id="adChoices"></div>
+      <div class="ad-end" id="adEnd"></div>
+      <button class="gz-btn" style="margin-top:12px" onclick="adInit()">↺ 重新開始故事</button>
+    </div>
+  </div>
+
+  <div class="gz-foot">
+    四款遊戲數據均取自 <b>第 2 頁 100 大模型圖鑑</b> 同 <b>主頁 TABLE 1–5</b> · 成就可以解鎖第 3 頁技能樹嘅隱藏徽章<br />
+    呢個係初步版，遊戲規則、關卡、難度都可以再調。
+  </div>
 </div>
 
 
@@ -1920,9 +2208,310 @@ function rmFilterPath(path,btn){
 rmRender();
 
 
-/* ===== 合并版：三页切换 ===== */
+/* ============ 通用 ============ */
+function gzSwitch(key,btn){
+  document.querySelectorAll('.gz-panel').forEach(function(p){p.classList.remove('active');});
+  var p=document.getElementById('gz-'+key); if(p)p.classList.add('active');
+  document.querySelectorAll('.gz-tab').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active'); else{var t=document.querySelector('.gz-tab[data-game="'+key+'"]');if(t)t.classList.add('active');}
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+function gzSave(k,v){try{localStorage.setItem('wb_games_'+k,JSON.stringify(v));}catch(e){}}
+function gzLoad(k,d){try{var x=localStorage.getItem('wb_games_'+k);return x?JSON.parse(x):d;}catch(e){return d;}}
+var MODELS = (typeof DATA!=='undefined'&&DATA&&DATA.models)?DATA.models:[];
+function pickModels(n){return MODELS.slice().sort(function(a,b){return b.total-a.total;}).slice(0,n);}
+
+/* ============ A 模型擂台 ============ */
+var AR_BOSSES=[
+  {id:'reason',name:'推理巨獸',icon:'🧠',desc:'弱点：深度推理＋數學',hp:900,atk:52,weights:{reasoning:2,math:2,overall:1}},
+  {id:'code',name:'代碼狂魔',icon:'💻',desc:'弱点：編程工程',hp:1000,atk:58,weights:{coding:3,overall:1}},
+  {id:'long',name:'長文本迷宮',icon:'📚',desc:'弱点：長文本＋視覺',hp:850,atk:48,weights:{longctx:2,vision:1,overall:1}},
+  {id:'budget',name:'極限預算關',icon:'💸',desc:'弱点：成本效率（Budget 150）',hp:780,atk:44,weights:{value:3,overall:1},budget:150}
+];
+var arBoss=AR_BOSSES[0], arTeam=[], arAch=gzLoad('ar_ach',[]);
+function arRenderBosses(){
+  var el=document.getElementById('arBossRow');
+  el.innerHTML=AR_BOSSES.map(function(b){return '<button class="ar-boss-btn'+(b.id===arBoss.id?' active':'')+'" onclick="arSetBoss(\''+b.id+'\')"><b>'+b.icon+' '+b.name+'</b><small>'+b.desc+'</small></button>';}).join('');
+}
+function arSetBoss(id){arBoss=AR_BOSSES.filter(function(b){return b.id===id;})[0];arRenderBosses();arRenderArena();arLog('Boss 切換為 '+arBoss.name+'，重新配隊吧。');}
+function arRenderPool(){
+  if(!MODELS.length){document.getElementById('arPool').innerHTML='<div style="font-size:.75rem;color:var(--gz-dim);padding:8px">模型數據載入中，請重新整理。</div>';return;}
+  var q=(document.getElementById('arSearch').value||'').toLowerCase();
+  var list=MODELS.filter(function(m){return !q||m.name.toLowerCase().indexOf(q)>=0||(m.vendor||'').toLowerCase().indexOf(q)>=0;}).slice(0,120);
+  document.getElementById('arPool').innerHTML=list.map(function(m){
+    var picked=arTeam.indexOf(m.name)>=0;
+    return '<div class="ar-item'+(picked?' picked':'')+'" onclick="'+(picked?'':'arAdd(\''+m.name.replace(/'/g,"\\'")+'\')')+'"><span class="nm">'+m.name+'</span><span class="sc">'+m.total+'</span></div>';
+  }).join('');
+}
+function arAdd(name){
+  if(arTeam.length>=4){arLog('<span class="lose">最多 4 隻！先移除一隻再加入。</span>');return;}
+  var m=MODELS.filter(function(x){return x.name===name;})[0]; if(!m)return;
+  if(arBoss.budget&&arTeam.reduce(function(s,n){var mm=MODELS.filter(function(x){return x.name===n;})[0];return s+(mm&&mm.blended?mm.blended:0);},0)+m.blended>arBoss.budget){arLog('<span class="lose">超出預算 '+arBoss.budget+' $/M，唔可以再加入 '+m.name+'。</span>');return;}
+  arTeam.push(name);arRenderPool();arRenderTeam();arRenderArena();
+}
+function arRemove(name){arTeam=arTeam.filter(function(x){return x!==name;});arRenderPool();arRenderTeam();arRenderArena();}
+function arRenderTeam(){
+  var el=document.getElementById('arTeam');
+  var h='<div style="font-size:.72rem;color:var(--gz-dim);margin-top:4px">我的隊伍 '+arTeam.length+'/4'+(arBoss.budget?' · 預算 '+arBoss.budget+' $/M':'')+'</div>';
+  for(var i=0;i<4;i++){
+    var n=arTeam[i];var m=n?MODELS.filter(function(x){return x.name===n;})[0]:null;
+    h+='<div class="ar-slot'+(m?' filled':'')+'"><span class="ix">'+(i+1)+'</span><span class="who">'+(m?m.name:'（空位）')+(m?' <small style="color:var(--gz-dim)">'+m.blended+'$/M</small>':'')+'</span>'+(m?'<span class="rm" onclick="arRemove(\''+n.replace(/'/g,"\\'")+'\')">✕</span>':'')+'</div>';
+  }
+  el.innerHTML=h;
+}
+function arPower(m){
+  var w=arBoss.weights,s=0,tot=0;
+  for(var k in w){s+=(m.scores[k]||m.total||50)*w[k];tot+=w[k];}
+  return (s/tot);
+}
+function arRenderArena(){
+  var budgetOK=true,cost=0;
+  arTeam.forEach(function(n){var m=MODELS.filter(function(x){return x.name===n;})[0];if(m)cost+=m.blended;});
+  if(arBoss.budget&&cost>arBoss.budget)budgetOK=false;
+  var hp=arTeam.length?Math.round(arTeam.reduce(function(s,n){var m=MODELS.filter(function(x){return x.name===n;})[0];return s+(m?m.total:50);},0)/arTeam.length*14):0;
+  var h='<div class="ar-side">';
+  arTeam.forEach(function(n,i){var m=MODELS.filter(function(x){return x.name===n;})[0];if(!m)return;h+='<div class="ar-fighter" id="af-'+i+'"><div class="fn"><span>'+m.name+'</span><small>HP '+hp+'</small></div><div class="ar-hpbar"><div class="ar-hpfill" id="afh-'+i+'" style="width:100%"></div></div></div>';});
+  if(!arTeam.length)h+='<div style="font-size:.75rem;color:var(--gz-dim);padding:10px">從左邊揀模型加入隊伍</div>';
+  h+='</div><div class="ar-vs">VS</div><div class="ar-side"><div class="ar-fighter boss" id="af-boss"><div class="fn"><span>'+arBoss.icon+' '+arBoss.name+'</span><small id="aboss-hp-txt">HP '+arBoss.hp+'</small></div><div class="ar-hpbar"><div class="ar-hpfill" id="afh-boss" style="width:100%"></div></div></div></div>';
+  if(arBoss.budget)h+='<div style="position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:.7rem;color:'+(budgetOK?'var(--gz-emerald)':'var(--gz-rose)')+'">團隊混合價 '+cost.toFixed(1)+' / '+arBoss.budget+' $/M '+(budgetOK?'✓':'✕ 超支')+'</div>';
+  document.getElementById('arArena').innerHTML=h;
+  document.getElementById('arArena').style.position='relative';
+}
+function arLog(t){var el=document.getElementById('arLog');el.innerHTML+='<div>'+t+'</div>';el.scrollTop=el.scrollHeight;}
+function arFight(){
+  if(arTeam.length===0){arLog('<span class="lose">先揀至少一隻模型！</span>');return;}
+  var cost=arTeam.reduce(function(s,n){var m=MODELS.filter(function(x){return x.name===n;})[0];return s+(m?m.blended:0);},0);
+  if(arBoss.budget&&cost>arBoss.budget){arLog('<span class="lose">超出預算，唔可以開戰。請換平價模型。</span>');return;}
+  var el=document.getElementById('arLog');el.innerHTML='';
+  var hp=arTeam.map(function(){return 100;});
+  var bhp=100, round=0, timer=setInterval(function(){
+    round++;
+    var totalDmg=0;
+    arTeam.forEach(function(n,i){
+      var m=MODELS.filter(function(x){return x.name===n;})[0];if(!m)return;
+      var pw=arPower(m);var dmg=Math.round((pw/100)*(arBoss.hp/8)*(0.85+Math.random()*0.3));
+      totalDmg+=dmg;
+      var f=document.getElementById('af-'+i);
+      if(f){var d=document.createElement('div');d.className='ar-dmg';d.textContent='-'+dmg;f.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},900);}
+    });
+    bhp-=totalDmg/arBoss.hp*100;
+    var bh=document.getElementById('afh-boss');if(bh)bh.style.width=Math.max(0,bhp)+'%';
+    var bt=document.getElementById('aboss-hp-txt');if(bt)bt.textContent='HP '+Math.max(0,Math.round(bhp/100*arBoss.hp));
+    var bossEl=document.getElementById('af-boss');if(bossEl){bossEl.classList.remove('ar-hit');void bossEl.offsetWidth;bossEl.classList.add('ar-hit');}
+    arLog('<span class="hl">回合 '+round+'</span>：你嘅隊伍造成 <b>'+totalDmg+'</b> 點傷害！');
+    if(bhp<=0){clearInterval(timer);arEnd(true,round);return;}
+    // Boss 反擊，隨機打一隻
+    var alive=arTeam.map(function(_,i){return i;}).filter(function(i){return hp[i]>0;});
+    if(alive.length){
+      var t=alive[Math.floor(Math.random()*alive.length)];
+      var back=Math.round(arBoss.atk*(0.8+Math.random()*0.4));
+      hp[t]-=back/ (arTeam.length*14) *100;
+      var fh=document.getElementById('afh-'+t);if(fh)fh.style.width=Math.max(0,hp[t])+'%';
+      var fe=document.getElementById('af-'+t);if(fe){var dd=document.createElement('div');dd.className='ar-dmg';dd.style.color='var(--gz-rose)';dd.textContent='-'+back;fe.appendChild(dd);setTimeout(function(){if(dd.parentNode)dd.parentNode.removeChild(dd);},900);}
+      arLog(arBoss.name+' 反擊 '+arTeam[t]+'：-'+back+' HP');
+    }
+    if(hp.every(function(x){return x<=0;})){clearInterval(timer);arEnd(false,round);return;}
+    if(round>=14){clearInterval(timer);arEnd(bhp<hp.reduce(function(a,b){return a+b;},0)/hp.length,round);return;}
+  },850);
+}
+function arEnd(win,round){
+  var r=document.getElementById('arResult');r.className='ar-result show '+(win?'win':'lose');
+  r.innerHTML=win?'🏆 勝利！第 '+round+' 回合擊敗 '+arBoss.name+'！':'💀 落敗…第 '+round+' 回合被 '+arBoss.name+' 打倒，再配隊試試。';
+  arLog(win?'<span class="win">=== 勝利！===':'<span class="lose">=== 落敗，再接再厲 ===');
+  if(win&&arAch.indexOf(arBoss.id)<0){arAch.push(arBoss.id);gzSave('ar_ach',arAch);}
+  document.getElementById('arAch').innerHTML='已解鎖成就：<b>'+arAch.length+'/4</b> '+(arAch.length===4?'🏆 擂台霸主！':'');
+}
+function arInit(){arTeam=[];arBoss=AR_BOSSES[0];arRenderBosses();arRenderPool();arRenderTeam();arRenderArena();document.getElementById('arLog').innerHTML='等待開戰…<br />提示：先揀 Boss，再組隊，然後按「開戰」。';var r=document.getElementById('arResult');r.className='ar-result';}
+
+/* ============ B 架構拼圖 ============ */
+var PZ_PAIRS=[
+  {t:'Vite',ic:'⚡',scene:'內部 Dashboard / 純前端 App',sid:'dash'},
+  {t:'Next.js',ic:'▲',scene:'公開 SaaS 網站，需要 SEO',sid:'seo'},
+  {t:'Astro',ic:'🚀',scene:'內容博客 / 產品介紹頁',sid:'blog'},
+  {t:'Supabase',ic:'🟢',scene:'快手上線 MVP，要會員登入＋資料儲存',sid:'mvp'},
+  {t:'pgvector',ic:'🧬',scene:'企業知識庫 RAG，按意思搜尋',sid:'rag'},
+  {t:'Vercel',ic:'🌐',scene:'將 Vite / Next 網站放上網',sid:'host'},
+  {t:'Ollama',ic:'🔒',scene:'100% 離線、零資料外流',sid:'local'},
+  {t:'n8n',ic:'🧩',scene:'唔寫 Code 串接自動化工作流',sid:'auto'}
+];
+var pzLeft=[],pzSel=null,pzTimer=null,pzSec=90,pzScore=0,pzDone=0,pzRunning=false;
+function pzInit(){
+  pzLeft=PZ_PAIRS.map(function(p){return p.t;});pzSel=null;pzSec=90;pzScore=0;pzDone=0;pzRunning=true;
+  document.getElementById('pzTime').textContent=pzSec;document.getElementById('pzScore').textContent='0';document.getElementById('pzProg').textContent='0/'+PZ_PAIRS.length;
+  document.getElementById('pzMsg').textContent='拖曳或點擊技術卡開始配對。';document.getElementById('pzMsg').className='pz-msg';
+  document.getElementById('pzFinish').className='pz-finish';
+  var cards=document.getElementById('pzCards');cards.innerHTML='';
+  pzLeft.slice().sort(function(){return Math.random()-.5;}).forEach(function(t){
+    var p=PZ_PAIRS.filter(function(x){return x.t===t;})[0];
+    var d=document.createElement('div');d.className='pz-card';d.draggable=true;d.dataset.t=t;
+    d.innerHTML='<span class="ic">'+p.ic+'</span><span class="t">'+p.t+'</span>';
+    d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',t);d.classList.add('dragging');pzSel=t;});
+    d.addEventListener('dragend',function(){d.classList.remove('dragging');});
+    d.onclick=function(){cards.querySelectorAll('.pz-card').forEach(function(x){x.classList.remove('sel');});d.classList.add('sel');pzSel=t;document.getElementById('pzMsg').textContent='已選 '+t+'，而家撳右邊正確嘅場景。';};
+    cards.appendChild(d);
+  });
+  var slots=document.getElementById('pzSlots');slots.innerHTML='';
+  var order=PZ_PAIRS.slice().sort(function(){return Math.random()-.5;});
+  order.forEach(function(p){
+    var d=document.createElement('div');d.className='pz-slot';d.dataset.sid=p.sid;
+    d.innerHTML='<span class="sc">'+p.sid.toUpperCase()+'</span><span class="desc"><b>'+p.scene+'</b>拖入或點擊對應技術卡</span><span class="filled-tag"></span>';
+    d.addEventListener('dragover',function(e){e.preventDefault();d.classList.add('over');});
+    d.addEventListener('dragleave',function(){d.classList.remove('over');});
+    d.addEventListener('drop',function(e){e.preventDefault();d.classList.remove('over');pzDrop(p.sid,e.dataTransfer.getData('text/plain'),d);});
+    d.onclick=function(){if(pzSel)pzDrop(p.sid,pzSel,d);};
+    slots.appendChild(d);
+  });
+  if(pzTimer)clearInterval(pzTimer);
+  pzTimer=setInterval(function(){
+    if(!pzRunning)return;pzSec--;document.getElementById('pzTime').textContent=pzSec;
+    if(pzSec<=0){pzRunning=false;clearInterval(pzTimer);pzFinish(false);}
+  },1000);
+}
+function pzDrop(sid,t,slot){
+  if(!pzRunning)return;
+  var p=PZ_PAIRS.filter(function(x){return x.sid===sid;})[0];
+  var msg=document.getElementById('pzMsg');
+  if(p.t===t){
+    slot.classList.remove('bad');slot.classList.add('ok');slot.querySelector('.filled-tag').textContent='✓ '+t;
+    var card=document.querySelector('.pz-card[data-t="'+t+'"]');if(card)card.remove();
+    pzLeft=pzLeft.filter(function(x){return x!==t;});pzSel=null;
+    pzScore+=10;pzDone++;document.getElementById('pzScore').textContent=pzScore;document.getElementById('pzProg').textContent=pzDone+'/'+PZ_PAIRS.length;
+    msg.className='pz-msg good';msg.textContent='✅ 正確！'+t+' → '+p.scene;
+    if(pzDone===PZ_PAIRS.length){pzRunning=false;clearInterval(pzTimer);pzFinish(true);}
+  }else{
+    slot.classList.add('bad');setTimeout(function(){slot.classList.remove('bad');},400);
+    pzScore=Math.max(0,pzScore-3);document.getElementById('pzScore').textContent=pzScore;
+    msg.className='pz-msg bad';msg.textContent='❌ 唔啱喎～'+t+' 唔係對應呢個場景，再諗諗。';
+  }
+}
+function pzFinish(ok){
+  var f=document.getElementById('pzFinish');f.className='pz-finish show';
+  f.innerHTML=ok?'🎉 全部配對完成！得分 '+pzScore+'，剩餘 '+pzSec+' 秒。':'⏰ 時間到！完成 '+pzDone+'/'+PZ_PAIRS.length+'，得分 '+pzScore+'。再試一次？';
+  var best=gzLoad('pz_best',0);if(pzScore>best){gzSave('pz_best',pzScore);}
+}
+
+/* ============ C 創業模擬 ============ */
+var TY_MODELS=[
+  {n:'旗艦大模型（Claude/Gemini 級）',cost:45,q:95,spd:'慢',tag:'高品質、貴'},
+  {n:'中階均衡模型（GPT/DeepSeek 級）',cost:18,q:82,spd:'中',tag:'品質同成本平衡'},
+  {n:'平價快模型（Flash/迷你級）',cost:5,q:65,spd:'快',tag:'平、快、品質普通'},
+  {n:'開源自託管（DeepSeek/Qwen 級）',cost:9,q:80,spd:'中',tag:'需自身基建，資料唔外流'}
+];
+var TY_ARCHS=[
+  {n:'一站式 BaaS（Supabase）',cost:12,tag:'快手MVP，幾日上線'},
+  {n:'自建 SQL＋託管（Neon＋Vercel）',cost:20,tag:'正式系統，掌控度高'},
+  {n:' locally＋向量庫（Ollama＋pgvector）',cost:16,tag:'私隱最高，硬體成本自己揸'}
+];
+var TY_PROJECTS=[
+  {t:'電商客服系統',desc:'客戶要一個識答產品問題嘅客服機器人，要求準確、唔好亂答。',req:'準確度',need:'q',budget:120},
+  {t:'內部文件知識庫',desc:'公司要將 500 份 PDF 變成可問答嘅知識庫，資料唔可以外流。',req:'私隱＋語意搜索',need:'privacy',budget:110},
+  {t:'行銷活動 Landing Page',desc:'兩日內要一個宣傳頁，快靚正最重要，預算有限。',req:'速度＋成本',need:'cost',budget:80},
+  {t:'數據分析 Dashboard',desc:'要做一個後台儀表板，結構清晰、易維護。',req:'穩定性',need:'arch',budget:130},
+  {t:'多語言翻譯工具',desc:'要支援 10 種語言，量大但每句唔複雜，越多越好。',req:'吞吐＋成本',need:'cost',budget:100},
+  {t:'AI 寫 Code 助手',desc:'工程團隊想要一個幫手寫 Code 嘅工具，品質要好。',req:'編程能力',need:'q',budget:150},
+  {t:'初創 MVP 驗證',desc:'老闆想兩星期內驗證一個想法，功能可以粗，但一定要快。',req:'上線速度',need:'speed',budget:90},
+  {t:'醫療紀錄摘要',desc:'要將病歷摘要，資料高度敏感， absolutely 唔可以上雲。',req:'100% 私隱',need:'privacy',budget:140}
+];
+var tyState={cash:100,rep:50,month:1,model:1,arch:0,proj:0,over:false};
+function tyInit(){tyState={cash:100,rep:50,month:1,model:1,arch:0,proj:Math.floor(Math.random()*TY_PROJECTS.length),over:false};document.getElementById('tyEnd').className='ty-end';document.getElementById('tyReport').className='ty-report';document.getElementById('tyEvent').className='ty-event';tyRender();}
+function tyRender(){
+  if(tyState.month>12||tyState.cash<=0){tyEnd();return;}
+  document.getElementById('tyCash').textContent=tyState.cash;document.getElementById('tyRep').textContent=tyState.rep;document.getElementById('tyMonth').textContent=tyState.month;
+  var p=TY_PROJECTS[tyState.proj];
+  document.getElementById('tyProject').innerHTML='<h3>📋 第 '+tyState.month+' 個月項目：'+p.t+'</h3><p>'+p.desc+'</p><div class="ty-req"><span>🎯 需求：'+p.req+'</span><span>💰 項目預算：HK$'+p.budget+'k</span></div>';
+  document.getElementById('tyModels').innerHTML=TY_MODELS.map(function(m,i){return '<button class="ty-opt'+(i===tyState.model?' active':'')+'" onclick="tyPick(\'model\','+i+')"><b>'+m.n+'</b><small>品質 '+m.q+' · 成本 '+m.cost+'k/月 · 速度 '+m.spd+' · '+m.tag+'</small></button>';}).join('');
+  document.getElementById('tyArchs').innerHTML=TY_ARCHS.map(function(a,i){return '<button class="ty-opt'+(i===tyState.arch?' active':'')+'" onclick="tyPick(\'arch\','+i+')"><b>'+a.n+'</b><small>成本 '+a.cost+'k／'+a.tag+'</small></button>';}).join('');
+}
+function tyPick(k,i){tyState[k]=i;tyRender();}
+function tyDeliver(){
+  if(tyState.over)return;
+  var p=TY_PROJECTS[tyState.proj],m=TY_MODELS[tyState.model],a=TY_ARCHS[tyState.arch];
+  var cost=m.cost+a.cost;
+  var score=0,notes=[];
+  if(p.need==='q'){score=m.q;notes.push('項目重視品質，你揀嘅模型品質 '+m.q+'。');}
+  else if(p.need==='cost'){score=Math.max(20,100-cost*1.3);notes.push('項目重視成本，你的總成本 '+cost+'k。');}
+  else if(p.need==='speed'){score=m.spd==='快'?92:m.spd==='中'?70:48;notes.push('項目重視速度，模型速度為「'+m.spd+'」。');}
+  else if(p.need==='privacy'){score=a.n.indexOf('locally')>=0||m.n.indexOf('開源')>=0?95:35;notes.push('項目重視私隱，你的配置'+(score>80?'做到本地／自託管 ✓':'用咗雲端，資料有外流風險 ⚠️')+'。');}
+  else if(p.need==='arch'){score=70+(a.n.indexOf('自建')>=0?25:5);notes.push('項目重視架構穩定性，你揀咗「'+a.n+'」。');}
+  var income=Math.round(p.budget*score/100*0.8);
+  var profit=income-cost;
+  tyState.cash+=profit;
+  tyState.rep=Math.max(0,Math.min(100,tyState.rep+Math.round((score-65)/8)));
+  var rep=document.getElementById('tyReport');rep.className='ty-report show';
+  rep.innerHTML='📊 <b>結算：</b>'+notes.join('<br>')+'<br>💵 收入 <span class="up">+'+income+'k</span> · 成本 <span class="down">-'+cost+'k</span> · 淨利 <span class="'+(profit>=0?'up':'down')+'">'+(profit>=0?'+':'')+profit+'k</span><br>⭐ 聲譽 '+(tyState.rep>=50?'↑':'↓')+' 至 '+tyState.rep+' · 現有資金 HK$'+tyState.cash+'k';
+  // 隨機事件
+  var ev=document.getElementById('tyEvent');
+  if(Math.random()<0.4){
+    var events=['⚠️ 客戶臨時改需求，項目品質要求提高！','📈 API 供應商加價，下月成本 +5k。','🐛 上線後發現 Bug，緊急修復，聲譽 -5。','🌟 項目被客戶公開讚賞，聲譽 +8！'];
+    var e=events[Math.floor(Math.random()*events.length)];
+    if(e.indexOf('加價')>=0)tyState.cash-=5;
+    if(e.indexOf('Bug')>=0)tyState.rep=Math.max(0,tyState.rep-5);
+    if(e.indexOf('讚賞')>=0)tyState.rep=Math.min(100,tyState.rep+8);
+    ev.className='ty-event show';ev.textContent='🎲 隨機事件：'+e;
+  }else ev.className='ty-event';
+  tyState.month++;tyState.proj=Math.floor(Math.random()*TY_PROJECTS.length);
+  tyRender();
+}
+function tyEnd(){
+  tyState.over=true;var e=document.getElementById('tyEnd');e.className='ty-end show '+(tyState.cash>=300?'win':'lose');
+  e.innerHTML=(tyState.cash>=300?'🏆 創業成功！':'💀 創業失敗…')+'<br>12 個月後資金：HK$'+tyState.cash+'k（目標 300k）· 最終聲譽 '+tyState.rep+'<br><span style="font-size:.8rem;font-weight:400">提示：按需求揀啱模型同架構，唔好盲目用最貴或最平。</span>';
+  document.getElementById('tyProject').innerHTML='<h3>本輪結束</h3><p>以上為 12 個月經營結果。</p>';
+}
+
+/* ============ D 情境冒險 ============ */
+var AD_STORY={
+  s1:{tag:'DAY 1 · 入職',title:'第一日返工',text:'你加入了一間初創做 AI 工程師。老闆交畀你第一個任務：兩日內做一個客戶服務聊天機器人。你第一步會？',
+    choices:[{t:'先搞清楚需求同數據',s:'穩陣起步',next:'s2',e:{rep:5,safe:5,prog:0,cash:0}},{t:'即刻用最級旗艦模型開寫',s:'快！但可能浪費',next:'s2',e:{rep:0,safe:-5,prog:8,cash:-15}},{t:'問同事拎舊 Code 改',s:'慳時間但質素成謎',next:'s2',e:{rep:-3,safe:0,prog:5,cash:0}}]},
+  s2:{tag:'DAY 2 · 選型',title:'模型選型難題',text:'你發現公司未買 API。一行要平，一行要準。財務同你講：「預算得咁多，你自己揀。」',
+    choices:[{t:'用平價快模型 + 路由分流',s:'簡單問題交細模型，難題先上交旗艦',next:'s3',e:{rep:6,safe:2,prog:3,cash:8}},{t:'全部用最頂級模型',s:'品質最好但燒錢',next:'s3',e:{rep:3,safe:0,prog:5,cash:-20}},{t:'用開源模型自己託管',s:'零外流但要自己搞基建',next:'s3',e:{rep:2,safe:10,prog:-4,cash:3}}]},
+  s3:{tag:'DAY 5 · 危機',title:'資料外流警報',text:'Bot 上線第三日，資安同事發現有客戶資料被送去第三方伺服器。老闆黑口黑面問你點算。',
+    choices:[{t:'即刻停用，改本地模型，主動通知客戶',s:'誠實但可能被投訴',next:'s4',e:{rep:8,safe:15,prog:-6,cash:-10}},{t:'靜靜修復，唔聲張',s:'希望冇人發現',next:'s4',e:{rep:-12,safe:-8,prog:2,cash:0}},{t:'怪供應商，推卸責任',s:'職場大忌',next:'s4',e:{rep:-18,safe:0,prog:0,cash:0}}]},
+  s4:{tag:'DAY 10 · 轉機',title:'老闆的新任務',text:'風波平息，老闆反而賞識你嘅處理手法。他想知道下一步點做先可以令 AI 項目更穩陣。',
+    choices:[{t:'建議建立評估－優化循環＋Git 流程',s:'長遠最穩',next:'s5',e:{rep:10,safe:10,prog:5,cash:0}},{t:'建議瘋狂堆 Agent 自動化',s:'一時爽但易失控',next:'s5',e:{rep:2,safe:-8,prog:8,cash:-15}},{t:'建議咩都唔改，繼續用',s:'得過且過',next:'s5',e:{rep:-8,safe:-5,prog:0,cash:5}}]},
+  s5:{tag:'DAY 30 · 考核',title:'三個月考核',text:'三個月過去，你想同老闆攞資源做更大嘅項目。你點樣展示自己嘅價值？',
+    choices:[{t:'拎出成本、品質、私隱三方面嘅實數據',s:'用數字講話',next:'s6',e:{rep:12,safe:5,prog:5,cash:10}},{t:'show 一堆炫技 demo',s:'花巧但冇業務價值',next:'s6',e:{rep:0,safe:0,prog:2,cash:0}},{t:'誇大成果，講大話',s:'風險極高',next:'s6',e:{rep:-15,safe:-5,prog:0,cash:5}}]},
+  s6:{tag:'最終回',title:'命運分歧點',text:'公司決定要不要大規模投入 AI。老闆問你最後一個問題：「如果只能保住一樣嘢，你揀咩？」',
+    choices:[{t:'保住資料安全同客戶信任',s:'長遠基石',next:'end',e:{rep:10,safe:15,prog:0,cash:0}},{t:'保住交付速度同市場份額',s:'搶先機但要承擔風險',next:'end',e:{rep:5,safe:-10,prog:10,cash:15}},{t:'保住成本，其他全部cut',s:'慳到家',next:'end',e:{rep:-5,safe:0,prog:-8,cash:20}}]}
+};
+var adS={rep:50,cash:50,safe:50,prog:0,node:'s1',over:false};
+function adInit(){adS={rep:50,cash:50,safe:50,prog:0,node:'s1',over:false};document.getElementById('adEnd').className='ad-end';document.getElementById('adNarr').textContent='故事開始。你嘅每一個決定都會改變四項數值。';adRender();}
+function adRender(){
+  if(adS.over)return;
+  var stats=[['⭐ 聲譽',adS.rep,'#f59e0b'],['💵 資金',adS.cash,'#10b981'],['🔒 安全',adS.safe,'#00f0ff'],['📈 進度',adS.prog,'#a855f7']];
+  document.getElementById('adStats').innerHTML=stats.map(function(s){var v=Math.max(0,Math.min(100,s[1]));return '<div class="ad-stat"><div class="l"><span>'+s[0]+'</span><span>'+v+'</span></div><div class="track"><div class="fill" style="width:'+v+'%;background:'+s[2]+'"></div></div></div>';}).join('');
+  var sc=AD_STORY[adS.node];
+  document.getElementById('adScene').innerHTML='<span class="tag">'+sc.tag+'</span><h3>'+sc.title+'</h3><p>'+sc.text+'</p>';
+  document.getElementById('adChoices').innerHTML=sc.choices.map(function(c,i){return '<button class="ad-choice" onclick="adChoose('+i+')"><b>'+c.t+'</b><small>'+c.s+'</small></button>';}).join('');
+}
+function adChoose(i){
+  var sc=AD_STORY[adS.node],c=sc.choices[i],e=c.e;
+  adS.rep+=e.rep;adS.cash+=e.cash;adS.safe+=e.safe;adS.prog+=e.prog;
+  document.getElementById('adNarr').textContent='你選擇了：「'+c.t+'」';
+  if(c.next==='end'){adEnd();return;}
+  adS.node=c.next;
+  if(adS.rep<=0||adS.cash<=0||adS.safe<=0){adEnd();return;}
+  adRender();
+}
+function adEnd(){
+  adS.over=true;document.getElementById('adScene').innerHTML='';document.getElementById('adChoices').innerHTML='';
+  var ending;
+  if(adS.rep<=0)ending={t:'💀 結局：聲譽掃地',d:'你失去咗團隊同客戶嘅信任，被公司解僱。記住：短期慳嘅代價，可能係長遠信譽。'};
+  else if(adS.safe<=0)ending={t:'🔓 結局：資料外洩',d:'發生嚴重資料外洩事故，公司面臨法律責任。私隱防線，一次都不能失守。'};
+  else if(adS.cash<=0)ending={t:'💸 結局：破產收場',d:'成本失控，項目被腰斬。要記得：最貴唔係最好，最平可能最貴。'};
+  else if(adS.rep>=80&&adS.safe>=70)ending={t:'🏆 結局：技術主管',d:'你憑住穩定交付、嚴守私隱同埋優秀判斷，三個月內升職做技術主管。你嘅 AI 工程師之路，正式起飛！'};
+  else if(adS.prog>=20)ending={t:'🚀 結局：快速起飛',d:'你嘅項目快速上線，市場反應唔錯。但記得補返穩定性同私隱嘅功課，先可以行得更遠。'};
+  else ending={t:'😊 結局：穩定成長',d:'你冇犯大錯，穩穩陣陣做好本分。唔少得充值實力，下次先可以脱穎而出。'};
+  var el=document.getElementById('adEnd');el.className='ad-end show';
+  el.innerHTML='<h2>'+ending.t+'</h2><p>'+ending.d+'</p><p style="margin-top:10px;color:var(--gz-cyan)">最終數值 — 聲譽 '+adS.rep+' · 資金 '+adS.cash+' · 安全 '+adS.safe+' · 進度 '+adS.prog+'</p>';
+}
+
+/* 初始化 */
+arInit();pzInit();tyInit();adInit();
+
+
+/* ===== 合并版：四页切换 ===== */
 function wbShowPage(which){
-  var ids=['home','models','roadmap'];
+  var ids=['home','models','roadmap','games'];
   if(ids.indexOf(which)<0) which='home';
   if(typeof closeTablesModal==='function'){try{closeTablesModal();}catch(e){}}
   ids.forEach(function(k){
